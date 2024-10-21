@@ -1,3 +1,6 @@
+<?php
+include "connect.php";
+?>
 <!DOCTYPE html>
 <!--
 Template Name: Etours
@@ -53,24 +56,24 @@ Licence URI: http://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- Top Background Image Wrapper -->
-<div class="bgded overlay" style="background-image:url('../images/demo/backgrounds/01.png');"> 
+<div class="bgded overlay" style="background-image:url('images/demo/backgrounds/01.png');">
   <!-- ################################################################################################ -->
   <div class="wrapper row1">
     <header id="header" class="hoc clear"> 
       <!-- ################################################################################################ -->
       <div id="logo" class="fl_left">
-        <h1><a href="../index.php">Etours</a></h1>
+        <h1><a href="index.php">Etours</a></h1>
       </div>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
-          <li><a href="../index.php">Home</a></li>
+          <li><a href="index.php">Home</a></li>
           <li class="active"><a class="drop" href="#">Pages</a>
             <ul>
               <li><a href="gallery.php">Gallery</a></li>
               <li><a href="full-width.php">Full Width</a></li>
               <li><a href="sidebar-left.php">Sidebar Left</a></li>
               <li><a href="sidebar-right.php">Sidebar Right</a></li>
-              <li class="active"><a href="basic-grid.html">Basic Grid</a></li>
+              <li class="active"><a href="#">Basic Grid</a></li>
             </ul>
           </li>
           <li><a class="drop" href="#">Dropdown</a>
@@ -223,8 +226,8 @@ Licence URI: http://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="../layout/scripts/jquery.min.js"></script>
-<script src="../layout/scripts/jquery.backtotop.js"></script>
-<script src="../layout/scripts/jquery.mobilemenu.js"></script>
+<script src="scripts/jquery.min.js"></script>
+<script src="scripts/jquery.backtotop.js"></script>
+<script src="scripts/jquery.mobilemenu.js"></script>
 </body>
 </html>

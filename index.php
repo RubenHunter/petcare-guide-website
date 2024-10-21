@@ -14,7 +14,7 @@ Licence URI: http://www.os-templates.com/template-terms
 <title>Etours</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="layout/styles/layout.css" rel="stylesheet" type="text/css" media="all">
+<link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
@@ -60,11 +60,11 @@ Licence URI: http://www.os-templates.com/template-terms
           <li class="active"><a href="index.php">Home</a></li>
           <li><a class="drop" href="#">Pages</a>
             <ul>
-              <li><a href="pages/gallery.php">Gallery</a></li>
-              <li><a href="pages/full-width.php">Full Width</a></li>
-              <li><a href="pages/sidebar-left.php">Sidebar Left</a></li>
-              <li><a href="pages/sidebar-right.php">Sidebar Right</a></li>
-              <li><a href="pages/basic-grid.php">Basic Grid</a></li>
+              <li><a href="gallery.php">Gallery</a></li>
+              <li><a href="full-width.php">Full Width</a></li>
+              <li><a href="sidebar-left.php">Sidebar Left</a></li>
+              <li><a href="sidebar-right.php">Sidebar Right</a></li>
+              <li><a href="basic-grid.php">Basic Grid</a></li>
             </ul>
           </li>
           <li><a class="drop" href="#">Dropdown</a>
@@ -291,8 +291,8 @@ Licence URI: http://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="layout/scripts/jquery.min.js"></script>
-<script src="layout/scripts/jquery.backtotop.js"></script>
-<script src="layout/scripts/jquery.mobilemenu.js"></script>
+<script src="scripts/jquery.min.js"></script>
+<script src="scripts/jquery.backtotop.js"></script>
+<script src="scripts/jquery.mobilemenu.js"></script>
 </body>
 </html>
