@@ -11,6 +11,9 @@ Licence URI: http://www.os-templates.com/template-terms
 -->
 <html>
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 <title>Etours</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -235,45 +238,9 @@ Licence URI: http://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <div class="wrapper row4">
-  <footer id="footer" class="hoc clear"> 
-    <!-- ################################################################################################ -->
-    <div class="one_quarter first">
-      <h6 class="title">Mauris ut tempus</h6>
-      <address class="btmspace-30">
-      Street Name &amp; Number<br>
-      Town<br>
-      Postcode/Zip
-      </address>
-      <ul class="nospace">
-        <li class="btmspace-10"><i class="fa fa-phone"></i> +00 (123) 456 7890</li>
-        <li><i class="fa fa-envelope-o"></i> info@domain.com</li>
-      </ul>
-    </div>
-    <div class="one_quarter">
-      <h6 class="title">Augue suspendisse</h6>
-      <article>
-        <h2 class="nospace font-x1"><a href="#">Vestibulum augue at</a></h2>
-        <time class="font-xs" datetime="2045-04-06">Friday, 6<sup>th</sup> April 2045</time>
-        <p>Maximus aliquet neque ac luctus elit praesent imperdiet dui arcu a feugiat tellus interdum ut aliquam.</p>
-      </article>
-    </div>
-    <div class="one_quarter">
-      <h6 class="title">Sagittis interdum</h6>
-      <ul class="nospace linklist">
-        <li><a href="#">Quis justo luctus sodales</a></li>
-        <li><a href="#">Id commodo enim vivamus</a></li>
-        <li><a href="#">Mattis nisl et interdum</a></li>
-        <li><a href="#">Non urna a eros cursus</a></li>
-        <li><a href="#">Rutrum eleifend posuere</a></li>
-      </ul>
-    </div>
-    <div class="one_quarter">
-      <h6 class="title">Phasellus ac risus</h6>
-      <p>Venenatis mauris in hendrerit posuere proin lacus massa luctus id iaculis id viverra.</p>
-      <p>Vestibulum nisi nullam vestibulum felis quis fringilla tincidunt nulla dapibus lectus.</p>
-    </div>
-    <!-- ################################################################################################ -->
-  </footer>
+  <?php
+  include "footer.php";
+  ?>
 </div>
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
