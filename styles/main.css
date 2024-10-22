@@ -73,6 +73,27 @@ p {
 
 
 /*blog*/
+.blog-entry{
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 2px 2px 2rem rgba(0, 0, 0, 0.8);
+    margin-bottom: 30px;
+    background-color: gray;
+    color: #151517;
+}
+.blog-entry h2{
+    margin-top: 0;
+    padding-left: 10px;
+}
+.blog-entry p{
+    padding-left: 10px;
+}
+.blog-content{
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+}
+
 .be-comment-block {
     padding: 10px 70px 10px 0px;
 }

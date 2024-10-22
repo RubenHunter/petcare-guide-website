@@ -11,7 +11,6 @@ include "connect.php";
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
-    <script src='https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js'></script>
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
@@ -92,64 +91,72 @@ include "connect.php";
     </div>
 
     <!-- blog -->
-
-    <div class="container">
-        <div style="border-radius: 10px; padding: 20px; box-shadow: 2px 2px 2rem rgba(0, 0, 0, 0.8); margin-bottom: 30px; background-color: gray;     color: #151517;">
-            <!-- blog title -->
-            <h2 style="margin-top: 0; padding-left: 10px;">Blog Title Goes Here</h2>
-            <!-- blog author-->
-            <p style="padding-left: 10px;"><strong>Author:</strong> John Doe</p>
-            <!-- blog content-->
-            <div style="background-color: #f9f9f9; padding: 15px; border-radius: 10px;">
-                <p style="line-height: 1.6;">This is where the blog content goes. You can paste your 500-word blog post here. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut eros nisi. Curabitur tristique libero a lorem efficitur, ut pharetra orci viverra. Sed varius ligula non lacus convallis, at ultricies ipsum pulvinar. Aliquam erat volutpat. Donec at felis nec odio tincidunt fermentum a sit amet lorem. Quisque vulputate orci at elit luctus, a lobortis mi aliquet.</p>
-            </div>
+    <!-- php code -->
+    <?php
+    //post button logic comment
 
 
-            <div class="container" style="padding-top:30px; padding-bottom: 5px;">
+    $sql ="SELECT * FROM blog_entry";
+    $resultaat = $mysqli->query($sql);
+    $aantal = "SELECT COUNT(*) FROM blog_entry";
+    $result = mysqli_query($mysqli, $aantal);
+    $rows = mysqli_fetch_row($result);
+    $amount = $rows[0];
+    if ($amount == 0) {
+        print '
+    <h2 style="text-align: center">Seems like there are no blog posts yet! Check back in later.</h2>
+    ';
+    } else {
+        while($row = $resultaat->fetch_assoc()){
+            $sql2 = "SELECT * FROM blog_entry WHERE blog_entry_id = '" . $row["blog_entry_id"] . "'";
+            $resultaat2 = $mysqli->query($sql2);
+            $row2 = $resultaat2->fetch_assoc();
+            print'
+            <div class="container">
+                <div class="blog-entry">
+                <!-- blog title -->
+                <h2>'. $row2["blog_entry_title"] .'</h2>
+                <!-- blog author-->
+                <p><strong>Author: </strong>'. $row2["blog_entry_author"] .'</p>
+                <!-- blog content-->
+                <div class="blog-content">
+                    <p>'. $row2["blog_entry_content"] .'</p>
+                </div>
+            ';
+
+            //Second loop for the comments per blog post
+            $sql3 = "SELECT * FROM blog_comments WHERE blog_entry_id = '" . $row["blog_entry_id"] . "'";
+            $resultaat3 = $mysqli->query($sql3);
+            $aantal2 = "SELECT COUNT(*) FROM blog_comments WHERE blog_entry_id = '" . $row["blog_entry_id"] ."'";
+            $result2 = mysqli_query($mysqli, $aantal2);
+            $rows2 = mysqli_fetch_row($result2);
+            $amount2 = $rows2[0];
+            if ($amount2 == 0){
+                print '
+                <h2 style="text-align: center">Seems like there are no comments on this blog yet! Check back in later.</h2>
+                ';
+            } else {
+                print '
+                <div class="container" style="padding-top:30px; padding-bottom: 5px;">
                 <div class="be-comment-block">
-                    <h1 class="comments-title">Comments (3)</h1>
+                    <h1 class="comments-title">Comments ('. $amount2 .')</h1>
+                ';
+                while($row3 = $resultaat3->fetch_assoc()){
+                    $sql4 = "SELECT * FROM blog_comments WHERE comment_id = '". $row3["comment_id"] ."'";
+                    $resultaat4 = $mysqli->query($sql4);
+                    $row4 = $resultaat4->fetch_assoc();
+                    print '
                     <div class="be-comment">
                         <div class="be-comment-content">
                             <span class="be-comment-name">
-                                <a href="#"><b>Ravi Sah</b></a>
+                                <a href="#"><b>'. $row4["commenter_name"] .'</b></a>
                             </span>
                             <span class="be-comment-time">
                                 <i class="fa fa-clock-o"></i>
                                 May 27, 2015 at 3:14am
                             </span>
                             <p class="be-comment-text">
-                                Pellentesque gravida tristique ultrices.
-                                Sed blandit varius mauris, vel volutpat urna hendrerit id.
-                                Curabitur rutrum dolor gravida turpis tristique efficitur.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="be-comment">
-
-                        <div class="be-comment-content">
-                            <span class="be-comment-name">
-                                <a href="#"><b>Phoenix, the Creative Studio</b></a>
-                            </span>
-                            <span class="be-comment-time">
-                                <i class="fa fa-clock-o"></i>
-                                May 27, 2015 at 3:14am
-                            </span>
-                            <p class="be-comment-text">
-                                Nunc ornare sed dolor sed mattis. In scelerisque dui a arcu mattis, at maximus eros commodo. Cras magna nunc, cursus lobortis luctus at, sollicitudin vel neque. Duis eleifend lorem non ant. Proin ut ornare lectus, vel eleifend est. Fusce hendrerit dui in turpis tristique blandit.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="be-comment">
-                        <div class="be-comment-content">
-                            <span class="be-comment-name">
-                                <a href="#"><b>Cüneyt ŞEN</b></a>
-                            </span>
-                            <span class="be-comment-time">
-                                <i class="fa fa-clock-o"></i>
-                                May 27, 2015 at 3:14am
-                            </span>
-                            <p class="be-comment-text">
-                                Cras magna nunc, cursus lobortis luctus at, sollicitudin vel neque. Duis eleifend lorem non ant
+                                '. $row4["comment_content"] .'
                             </p>
                         </div>
                     </div>
@@ -172,7 +179,17 @@ include "connect.php";
                             </div>
                         </div>
                     </form>
-                </div>
+                    </div>
+                    ';
+                }
+            }
+        }
+
+    }
+
+
+
+    ?>
             </div>
         </div>
 
