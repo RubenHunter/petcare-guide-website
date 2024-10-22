@@ -1,0 +1,74 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Athiti', sans-serif;
+}
+
+p {
+    font-size: 1.2em;
+}
+
+figcaption {
+    display: none;
+}
+
+.page-title p {
+    font-size: 38px;
+    color: #ffffff;
+    font-family: 'Arbutus Slab', serif;
+    padding: 0;
+    display: block;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+    font-weight: bold;
+}
+
+
+.text-center {
+    text-align: center;
+}
+
+/*de 2de banner op elke pagina dat zich bevind onder het menu met "zwarte laag" p[ juist positie zetten*/
+.foodBanner {
+    padding: 100px 0 100px;
+    background-size: cover;
+    background: url(../images/bannerdog2.jpg) no-repeat fixed 0 0;
+    position: relative;
+}
+
+/*"zwarte laag" over de achtergrond foto*/
+.page-title::before {
+    background: black;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+.page-title .container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+    z-index: 2;
+
+}
+
+/*de tekst in het midden van de foodbanner*/
+.page-title h2 {
+    font-size: 38px;
+    color: white;
+    font-family: 'Arbutus Slab', serif;
+    padding: 0;
+}
