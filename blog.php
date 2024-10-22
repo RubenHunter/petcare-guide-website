@@ -7,8 +7,11 @@ include "connect.php";
     <title>Blog</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src='https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js'></script>
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
@@ -90,66 +93,101 @@ include "connect.php";
 
     <!-- blog -->
 
-    <div class="container" style="padding:80px;">
-        <div style="border-radius: 10px; padding: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); margin-bottom: 30px; background-color: gray">
+    <div class="container" style="padding:80px 350px 20px 350px;">
+        <div style="border-radius: 10px; padding: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); margin-bottom: 30px; background-color: gray;     color: #151517;">
             <!-- blog title -->
-            <h2 style="margin-top: 0;">Blog Title Goes Here</h2>
+            <h2 style="margin-top: 0; padding-left: 10px;">Blog Title Goes Here</h2>
             <!-- blog author-->
-            <p><strong>Author:</strong> John Doe</p>
+            <p style="padding-left: 10px;"><strong>Author:</strong> John Doe</p>
             <!-- blog content-->
             <div style="background-color: #f9f9f9; padding: 15px; border-radius: 10px;">
                 <p style="line-height: 1.6;">This is where the blog content goes. You can paste your 500-word blog post here. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut eros nisi. Curabitur tristique libero a lorem efficitur, ut pharetra orci viverra. Sed varius ligula non lacus convallis, at ultricies ipsum pulvinar. Aliquam erat volutpat. Donec at felis nec odio tincidunt fermentum a sit amet lorem. Quisque vulputate orci at elit luctus, a lobortis mi aliquet.</p>
             </div>
 
 
+            <div class="container" style="padding-top:30px;">
+                <div class="be-comment-block">
+                    <h1 class="comments-title">Comments (3)</h1>
+                    <div class="be-comment">
+                        <div class="be-comment-content">
 
+				<span class="be-comment-name">
+					<a href="blog-detail-2.html">Ravi Sah</a>
+					</span>
+                            <span class="be-comment-time">
+					<i class="fa fa-clock-o"></i>
+					May 27, 2015 at 3:14am
+				</span>
+
+                            <p class="be-comment-text">
+                                Pellentesque gravida tristique ultrices.
+                                Sed blandit varius mauris, vel volutpat urna hendrerit id.
+                                Curabitur rutrum dolor gravida turpis tristique efficitur.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="be-comment">
+
+                        <div class="be-comment-content">
+			<span class="be-comment-name">
+				<a href="blog-detail-2.html">Phoenix, the Creative Studio</a>
+			</span>
+                            <span class="be-comment-time">
+				<i class="fa fa-clock-o"></i>
+				May 27, 2015 at 3:14am
+			</span>
+                            <p class="be-comment-text">
+                                Nunc ornare sed dolor sed mattis. In scelerisque dui a arcu mattis, at maximus eros commodo. Cras magna nunc, cursus lobortis luctus at, sollicitudin vel neque. Duis eleifend lorem non ant. Proin ut ornare lectus, vel eleifend est. Fusce hendrerit dui in turpis tristique blandit.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="be-comment">
+                        <div class="be-comment-content">
+                            <span class="be-comment-name">
+                                <a href="blog-detail-2.html">Cüneyt ŞEN</a>
+                            </span>
+                            <span class="be-comment-time">
+                                <i class="fa fa-clock-o"></i>
+                                May 27, 2015 at 3:14am
+                            </span>
+                            <p class="be-comment-text">
+                                Cras magna nunc, cursus lobortis luctus at, sollicitudin vel neque. Duis eleifend lorem non ant
+                            </p>
+                        </div>
+                    </div>
+                    <form class="form-block">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <input class="form-input" type="text" placeholder="Your name">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <input class="form-input" type="text" placeholder="Your email">
+                                </div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <textarea class="form-input" required="" placeholder="Your text"></textarea>
+                                </div>
+                            </div>
+                            <a class="btn btn-primary pull-right">submit</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
+
     </div>
     <!-- Blog Post Section -->
 
 
 
-
-<div class="wrapper row4">
-        <footer id="footer" class="hoc clear">
-            <!-- ################################################################################################ -->
-            <div class="one_quarter first">
-                <h6 class="title">Mauris ut tempus</h6>
-                <address class="btmspace-30">
-                    Street Name &amp; Number<br>
-                    Town<br>
-                    Postcode/Zip
-                </address>
-                <ul class="nospace">
-                    <li class="btmspace-10"><i class="fa fa-phone"></i> +00 (123) 456 7890</li>
-                    <li><i class="fa fa-envelope-o"></i> info@domain.com</li>
-                </ul>
-            </div>
-            <div class="one_quarter">
-                <h6 class="title">Augue suspendisse</h6>
-                <article>
-                    <h2 class="nospace font-x1"><a href="#">Vestibulum augue at</a></h2>
-                    <time class="font-xs" datetime="2045-04-06">Friday, 6<sup>th</sup> April 2045</time>
-                    <p>Maximus aliquet neque ac luctus elit praesent imperdiet dui arcu a feugiat tellus interdum ut aliquam.</p>
-                </article>
-            </div>
-            <div class="one_quarter">
-                <h6 class="title">Sagittis interdum</h6>
-                <ul class="nospace linklist">
-                    <li><a href="#">Quis justo luctus sodales</a></li>
-                    <li><a href="#">Id commodo enim vivamus</a></li>
-                    <li><a href="#">Mattis nisl et interdum</a></li>
-                    <li><a href="#">Non urna a eros cursus</a></li>
-                    <li><a href="#">Rutrum eleifend posuere</a></li>
-                </ul>
-            </div>
-            <div class="one_quarter">
-                <h6 class="title">Phasellus ac risus</h6>
-                <p>Venenatis mauris in hendrerit posuere proin lacus massa luctus id iaculis id viverra.</p>
-                <p>Vestibulum nisi nullam vestibulum felis quis fringilla tincidunt nulla dapibus lectus.</p>
-            </div>
-            <!-- ################################################################################################ -->
-        </footer>
+    <div class="wrapper row4">
+        <?php
+        include "footer.php";
+        ?>
     </div>
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
@@ -170,6 +208,7 @@ include "connect.php";
     <script src="scripts/jquery.min.js"></script>
     <script src="scripts/jquery.backtotop.js"></script>
     <script src="scripts/jquery.mobilemenu.js"></script>
+    <script src='https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js'></script>
 </body>
 </html>
 
