@@ -13,6 +13,21 @@ include "connect.php";
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body id="top">
+<?php
+if (isset($_POST["submit"])){
+    $name = $_POST["name"];
+    $comment = $_POST["comment"];
+    $blogid = $_POST["blogid"];
+    //print' '.$name.', '.$comment.', '.$blogid.' ';
+    $sql = "INSERT INTO blog_comments (blog_entry_id, commenter_name, comment_content, comment_date) VALUES ('". $blogid ."', '". $name ."','". $comment ."', NOW())";
+    if ($mysqli->query($sql)) {
+        echo "New comment added successfully!";
+    } else {
+        echo "Error: " . mysqli_error($mysqli);
+    }
+}
+
+?>
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
@@ -120,7 +135,7 @@ include "connect.php";
                 <p><strong>Author: </strong>'. $row2["blog_entry_author"] .'</p>
                 <!-- blog content-->
                 <div class="blog-content">
-                    <p>'. $row2["blog_entry_content"] .'</p>
+                    <p align="justify">'. $row2["blog_entry_content"] .'</p>
                 </div>
             ';
 
@@ -145,6 +160,9 @@ include "connect.php";
                     $sql4 = "SELECT * FROM blog_comments WHERE comment_id = '". $row3["comment_id"] ."'";
                     $resultaat4 = $mysqli->query($sql4);
                     $row4 = $resultaat4->fetch_assoc();
+                    // Format the comment_date using PHP's date() function
+                    $formatted_date = date("F j, Y \a\\t g:ia", strtotime($row4["comment_date"]));
+
                     print '
                     <div class="be-comment">
                         <div class="be-comment-content">
@@ -153,36 +171,41 @@ include "connect.php";
                             </span>
                             <span class="be-comment-time">
                                 <i class="fa fa-clock-o"></i>
-                                May 27, 2015 at 3:14am
+                                '. $formatted_date .'
                             </span>
                             <p class="be-comment-text">
                                 '. $row4["comment_content"] .'
                             </p>
                         </div>
                     </div>
-                    <form class="form-block">
-                        <div class="row">
-                            <p>Leave your comment here.</p>
-                            <div class="col-xs-12 col-sm-6">
-                                <div class="form-group fl_icon">
-                                    <div class="icon"><i class="fa fa-user"></i></div>
-                                    <input class="form-input" type="text" placeholder="Your name">
-                                </div>
-                            </div>
-                            <div class="col-xs-12">
-                                <div class="form-group">
-                                    <textarea class="form-input" required="" placeholder="Your Comment"></textarea>
-                                </div>
-                            </div>
-                            <div style="text-align: center;">
-                                <a style="display: inline-block; padding: 8px 50px; background-color: #007bff; color: white; border-radius: 5px; text-decoration: none;" class="btn btn-primary">Submit</a>
-                            </div>
-                        </div>
-                    </form>
-                    </div>
+                    
+                    
                     ';
                 }
             }
+            print '
+            <form class="form-block" action="blog.php" method="post">
+                    <div class="row">
+                        <p>Leave your comment here.</p>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group fl_icon">
+                                <div class="icon"><i class="fa fa-user"></i></div>
+                                <input class="form-input" required="" type="text" placeholder="Your name" id="name" name="name" maxlength="255" minlength="1">
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <textarea class="form-input" required="" placeholder="Your Comment" id="comment" name="comment" maxlength="10000" minlength="1"></textarea>
+                            </div>
+                        </div>
+                        <input type="hidden" name="blogid" value="'. $row["blog_entry_id"] .'">
+                        <div style="text-align: center;">
+                            <input type="submit" name="submit" style="display: inline-block; padding: 8px 50px; background-color: #007bff; color: white; border-radius: 5px; text-decoration: none;" class="btn btn-primary">
+                        </div>
+                    </div>
+                </form>
+                </div>
+                ';
         }
 
     }
@@ -190,6 +213,8 @@ include "connect.php";
 
 
     ?>
+
+
             </div>
         </div>
 
