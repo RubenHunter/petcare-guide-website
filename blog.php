@@ -108,9 +108,6 @@ if (isset($_POST["submit"])){
     <!-- blog -->
     <!-- php code -->
     <?php
-    //post button logic comment
-
-
     $sql ="SELECT * FROM blog_entry";
     $resultaat = $mysqli->query($sql);
     $aantal = "SELECT COUNT(*) FROM blog_entry";
@@ -122,12 +119,13 @@ if (isset($_POST["submit"])){
     <h2 style="text-align: center">Seems like there are no blog posts yet! Check back in later.</h2>
     ';
     } else {
+        print '<div class="container">';
         while($row = $resultaat->fetch_assoc()){
             $sql2 = "SELECT * FROM blog_entry WHERE blog_entry_id = '" . $row["blog_entry_id"] . "'";
             $resultaat2 = $mysqli->query($sql2);
             $row2 = $resultaat2->fetch_assoc();
             print'
-            <div class="container">
+            
                 <div class="blog-entry">
                 <!-- blog title -->
                 <h2>'. $row2["blog_entry_title"] .'</h2>
@@ -137,6 +135,7 @@ if (isset($_POST["submit"])){
                 <div class="blog-content">
                     <p align="justify">'. $row2["blog_entry_content"] .'</p>
                 </div>
+                
             ';
 
             //Second loop for the comments per blog post
@@ -205,6 +204,8 @@ if (isset($_POST["submit"])){
                     </div>
                 </form>
                 </div>
+               </div>
+        </div>  
                 ';
         }
 
@@ -215,8 +216,7 @@ if (isset($_POST["submit"])){
     ?>
 
 
-            </div>
-        </div>
+
 
     </div>
     <!-- Blog Post Section -->
