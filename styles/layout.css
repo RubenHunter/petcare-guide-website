@@ -61,7 +61,7 @@ File: Layout CSS
 
 /* Content Area
 --------------------------------------------------------------------------------------------------------------- */
-.container{padding:80px;}
+.container{padding:80px; overflow: hidden}
 
 /* Content */
 .container .content{}

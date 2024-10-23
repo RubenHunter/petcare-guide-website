@@ -127,14 +127,14 @@ if (isset($_POST["submit"])){
             print'
             
                 <div class="blog-entry">
-                <!-- blog title -->
-                <h2>'. $row2["blog_entry_title"] .'</h2>
-                <!-- blog author-->
-                <p><strong>Author: </strong>'. $row2["blog_entry_author"] .'</p>
-                <!-- blog content-->
-                <div class="blog-content">
-                    <p align="justify">'. $row2["blog_entry_content"] .'</p>
-                </div>
+                    <!-- blog title -->
+                    <h2>'. $row2["blog_entry_title"] .'</h2>
+                    <!-- blog author-->
+                    <p><strong>Author: </strong>'. $row2["blog_entry_author"] .'</p>
+                    <!-- blog content-->
+                    <div class="blog-content">
+                        <p align="justify">'. $row2["blog_entry_content"] .'</p>
+                    </div>
                 
             ';
 
@@ -147,13 +147,19 @@ if (isset($_POST["submit"])){
             $amount2 = $rows2[0];
             if ($amount2 == 0){
                 print '
-                <h2 style="text-align: center">Seems like there are no comments on this blog yet! Check back in later.</h2>
+                <div class="container" style="padding-top:30px; padding-bottom: 5px;">
+                <h2 style="text-align: center; max-width: 90%;">Seems like there are no comments on this blog yet! Check back in later.</h2>
+                <div class="be-comment-block">
+                <div class="be-comment">
+                        <div class="be-comment-content">
+                        </div>
+                    </div>
                 ';
             } else {
                 print '
                 <div class="container" style="padding-top:30px; padding-bottom: 5px;">
-                <div class="be-comment-block">
-                    <h1 class="comments-title">Comments ('. $amount2 .')</h1>
+                    <div class="be-comment-block">
+                        <h1 class="comments-title">Comments ('. $amount2 .')</h1>
                 ';
                 while($row3 = $resultaat3->fetch_assoc()){
                     $sql4 = "SELECT * FROM blog_comments WHERE comment_id = '". $row3["comment_id"] ."'";
@@ -206,9 +212,10 @@ if (isset($_POST["submit"])){
                 </div>
                </div>
         </div>  
+     
                 ';
         }
-
+    print '</div>';
     }
 
 
@@ -218,7 +225,7 @@ if (isset($_POST["submit"])){
 
 
 
-    </div>
+
     <!-- Blog Post Section -->
 
 
