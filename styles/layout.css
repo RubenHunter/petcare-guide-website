@@ -51,11 +51,11 @@ File: Layout CSS
 
 /* Page Intro
 --------------------------------------------------------------------------------------------------------------- */
-#pageintro{padding:200px 0;}
+#pageintro{padding:200px;}
 
 #pageintro article *{}
-#pageintro article .heading{margin:0; font-size:32px; text-transform:uppercase;}/* Override default settings */
-#pageintro article p{margin:0;}
+#pageintro article .heading{margin:0; font-size:78px; text-transform:capitalize; font-family: var(--font-title);}/* Override default settings */
+#pageintro article p{margin:0; font-size:38px; text-transform:capitalize; font-family: var(--font-title); color:var(--primary1)}
 #pageintro article footer{margin-top:30px;}
 
 
@@ -279,7 +279,7 @@ input:focus, textarea:focus, *:required:focus{border-color:#A3BF00;}
 .overlay{color:#FFFFFF; background-color:inherit;}
 .overlay::after{color:inherit; background-color:rgba(0,0,0,.55);}
 
-.btn, .btn.inverse:hover{color:#FFFFFF; background-color:#A3BF00; border-color:#A3BF00;}
+.btn, .btn.inverse:hover{color:var(--light); background-color:var(--primary1); border-color:var(--dark);}
 .btn:hover, .btn.inverse{color:inherit; background-color:transparent; border-color:inherit;}
 
 

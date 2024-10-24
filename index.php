@@ -28,7 +28,7 @@ Licence URI: http://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- Top Background Image Wrapper -->
-<div class="bgded overlay" style="background-image:url('images/demo/backgrounds/01.png');"> 
+<div class="bgded overlay" style="background-image:url('images/landingbg.jpg');"> 
   <!-- ################################################################################################ -->
   <?php
   include "navbar.php";
@@ -39,12 +39,12 @@ Licence URI: http://www.os-templates.com/template-terms
   <div id="pageintro" class="hoc clear"> 
     <!-- ################################################################################################ -->
     <article>
-      <h2 class="heading">Vivamus sed ligula tortor quisque</h2>
-      <p>Ut eu viverra sem ultricies bibendum leo ut mollis</p>
+      <h2 class="heading">The Petscare Guide</h2>
+      <p>Your place for all things pets!</p>
       <footer>
         <ul class="nospace inline pushright">
-          <li><a class="btn" href="#">Ullamcorper</a></li>
-          <li><a class="btn inverse" href="#">Tincidunt</a></li>
+          <li><a class="btn" href="blog.php" style="font-size:28px;">Go to blog</a></li>
+          <li><a class="btn inverse" href="about.php" style="font-size:28px;">About</a></li>
         </ul>
       </footer>
     </article>
