@@ -8,7 +8,7 @@ include "connect.php";
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
     <title>Blog</title>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
@@ -17,18 +17,22 @@ include "connect.php";
 </head>
 <body id="top">
 <?php
-if (isset($_POST["submit"])){
+if (isset($_POST["submit"])) {
     $name = $_POST["name"];
     $comment = $_POST["comment"];
     $blogid = $_POST["blogid"];
-    //print' '.$name.', '.$comment.', '.$blogid.' ';
+
+    // Set MySQL time zone to CET (Central European Time)
+    $mysqli->query("SET time_zone = '+02:00';");
+
     $sql = "INSERT INTO blog_comments (blog_entry_id, commenter_name, comment_content, comment_date) VALUES ('". $blogid ."', '". $name ."','". $comment ."', NOW())";
     if ($mysqli->query($sql)) {
-        echo "New comment added successfully!";
     } else {
         echo "Error: " . mysqli_error($mysqli);
     }
 }
+
+
 
 ?>
 <!-- ################################################################################################ -->
