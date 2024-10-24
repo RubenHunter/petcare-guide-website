@@ -1,11 +1,25 @@
+@import "layout.css";
+
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --primary1: #6FA3EF;
+    --primary2: #F5E6C8;
+    --accent: #8ABF88;
+    --light: #F2F2F2;
+    --dark: #333333;
+
+	--font-title: "Quicksand";
+	--font-header: "Poppins";
+	--font-body: "Open Sans"
+}
+
 body {
     margin: 0;
-    font-family: 'Athiti', sans-serif;
-    background-color: #26272B!important;
+    font-family: var(--font-body), sans-serif;
+    background-color: var(--dark)!important;
 }
 
 p {
@@ -15,8 +29,8 @@ p {
 
 .page-title p {
     font-size: 38px;
-    color: #ffffff;
-    font-family: 'Arbutus Slab', serif;
+    color: var(--light);
+    font-family: var(--font-title), sans-serif;
     padding: 0;
     display: block;
     margin-block-start: 0.83em;
@@ -66,8 +80,8 @@ p {
 /*de tekst in het midden van de foodbanner*/
 .page-title h2 {
     font-size: 38px;
-    color: white;
-    font-family: 'Arbutus Slab', serif;
+    color: var(--light);
+    font-family: var(--font-header), sans-serif;
     padding: 0;
 }
 
@@ -78,8 +92,8 @@ p {
     padding: 20px;
     box-shadow: 2px 2px 2rem rgba(0, 0, 0, 0.8);
     margin-bottom: 50px;
-    background-color: gray;
-    color: #151517;
+    background-color: var(--dark);
+    color: var(--light);
 }
 .blog-entry h2{
     margin-top: 0;
@@ -89,7 +103,7 @@ p {
     padding: 10px;
 }
 .blog-content{
-    background-color: #f9f9f9;
+    background-color: var(--dark);
     padding: 15px;
     border-radius: 4px;
 }
@@ -100,7 +114,7 @@ p {
 
 .comments-title {
     font-size: 16px;
-    color: #262626;
+    color: var(--light);
     margin-bottom: 15px;
 }
 
@@ -119,11 +133,11 @@ p {
 
 .be-comment-name {
     font-size: 13px;
-    color: black;
+    color: var(--dark);
 }
 
 .be-comment-content a {
-    color: #383b43;
+    color: var(--light);
 }
 
 .be-comment-time {
@@ -132,14 +146,14 @@ p {
 
 .be-comment-time {
     font-size: 11px;
-    color: #b4b7c1;
+    color: var(--light);
 }
 
 .be-comment-text {
     font-size: 13px;
     line-height: 18px;
     display: block;
-    background: #f6f6f7;
+    background: var(--dark);
     border: 1px solid #edeff2;
     padding: 15px 20px 20px 20px;
     border-radius: 5px;
@@ -159,8 +173,8 @@ p {
     left: 16px;
     width: 48px;
     height: 48px;
-    background: #f6f6f7;
-    color: #b5b8c2;
+    background: var(--light);
+    color: var(--dark);
     text-align: center;
     line-height: 50px;
     -webkit-border-top-left-radius: 2px;
@@ -175,13 +189,14 @@ p {
     font-size: 13px;
     line-height: 50px;
     font-weight: 400;
-    color: #b4b7c1;
+    color: var(--light);
     width: 100%;
     height: 50px;
     padding-left: 20px;
     padding-right: 20px;
     border: 1px solid #edeff2;
     border-radius: 3px;
+    background-color: var(--dark);
 }
 
 .form-group textarea.form-input {

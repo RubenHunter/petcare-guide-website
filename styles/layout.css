@@ -45,7 +45,7 @@ File: Layout CSS
 --------------------------------------------------------------------------------------------------------------- */
 #header{}
 
-#header #logo{margin:30px 0 0 0;}
+#header #logo{margin:0 0 0 0;}
 #header #logo h1{margin:0; padding:0; font-size:22px; text-transform:uppercase;}
 
 
@@ -169,10 +169,10 @@ File: Layout CSS
 nav ul, nav ol{margin:0; padding:0; list-style:none;}
 
 #mainav, #breadcrumb, .sidebar nav{line-height:normal;}
-#mainav .drop::after, #mainav li li .drop::after, #breadcrumb li a::after, .sidebar nav a::after{position:absolute; font-family:"FontAwesome"; font-size:10px; line-height:10px;}
+#mainav .drop::after, #mainav li li .drop::after, #breadcrumb li a::after, .sidebar nav a::after{position:absolute; font-family:var(--font-header); font-size:20px; line-height:20px;}
 
 /* Top Navigation */
-#mainav{}
+#mainav{ font-family: var(--font-header); font-weight: 600; font-size: 20px;}
 #mainav ul.clear{margin-top:3px;}
 #mainav ul{text-transform:uppercase;}
 #mainav ul ul{z-index:9999; position:absolute; width:180px; text-transform:none;}
@@ -293,8 +293,17 @@ input:focus, textarea:focus, *:required:focus{border-color:#A3BF00;}
 
 
 /* Header */
-#header #logo a{color:inherit;}
-
+#header #logo {
+	padding: 12px;
+}
+#header #logo a{
+	color:inherit; 
+	font-family: var(--font-header);
+	font-weight: 600;
+	color: var(--primary1);
+	padding: 12px;
+	font-size: 26px;
+}
 
 /* Split Box */
 .split .box, .split .box::after{color:#FFFFFF; background-color:#151517;}
@@ -312,11 +321,11 @@ input:focus, textarea:focus, *:required:focus{border-color:#A3BF00;}
 /*#footer .title, #footer .heading{color:var(--primary1); border-color:var(--accent);} */
 
 /* Navigation */
-#mainav li a{color:inherit;}
-#mainav .active a, #mainav a:hover, #mainav li:hover > a{color:#A3BF00; background-color:inherit;}
-#mainav li li a, #mainav .active li a{color:#FFFFFF; background-color:rgba(0,0,0,.6); border-color:rgba(0,0,0,.6);}
-#mainav li li:hover > a, #mainav .active .active > a{color:#FFFFFF; background-color:#A3BF00;}
-#mainav form select{color:#FFFFFF; background-color:#26272B; border-color:rgba(255,255,255,.2);}
+#mainav li a{color:inherit; font-family: var(--font-header); font-weight: 600;}
+#mainav .active a, #mainav a:hover, #mainav li:hover > a{color:var(--primary1); background-color:inherit;}
+#mainav li li a, #mainav .active li a{color:var(--light); background-color:rgba(0,0,0,.6); border-color:rgba(0,0,0,.6);}
+#mainav li li:hover > a, #mainav .active .active > a{color:var(--light); background-color:var(--primary1);}
+#mainav form select{color:var(--light); background-color:var(--dark); border-color:rgba(var(--dark),.2);}
 
 #breadcrumb a{color:inherit; background-color:inherit;}
 #breadcrumb li:last-child a{}
@@ -392,7 +401,7 @@ table a, #comments a{background-color:inherit;}
 
 	#topbar, #header{text-align:center;}
 
-	#header #logo{margin-bottom:15px;}
+	/*#header #logo{margin-bottom:15px;}*/
 
 	#topbar .fl_left{margin-bottom:10px;}
 	#topbar .faico li{float:none;}
