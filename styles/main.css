@@ -19,16 +19,27 @@
 body {
     margin: 0;
     font-family: var(--font-body), sans-serif;
-    background-color: var(--dark)!important;
+    background-color: var(--light)!important;
 }
 
 p {
     font-size: 1.2em;
 }
 
+hr {
+    display: block;
+    height: 2px!important;
+    background-color: #8ABF88;
+    color: var(--accent);
+    border: 0;
+    border-top: 1px solid var(--accent);
+    margin: 1em 0;
+    padding: 0;
+}
+
 
 .page-title p {
-    font-size: 38px;
+    font-size: 120px;
     color: var(--light);
     font-family: var(--font-title), sans-serif;
     padding: 0;
@@ -89,21 +100,32 @@ p {
 /*blog*/
 .blog-entry{
     border-radius: 10px;
-    padding: 20px;
+    padding: 46px;
     box-shadow: 2px 2px 2rem rgba(0, 0, 0, 0.8);
     margin-bottom: 50px;
-    background-color: var(--dark);
-    color: var(--light);
+    background-color: var(--light);
+    color: var(--dark);
 }
 .blog-entry h2{
     margin-top: 0;
     padding-left: 10px;
+    font-family: var(--font-title);
+    font-size: 5rem;
+    font-weight: normal;
+}
+.blog-entry h3{
+    padding: 10px;
+    font-family: var(--font-title);
+    font-size: 4rem;
+    font-weight: normal;
 }
 .blog-entry p{
     padding: 10px;
+    font-family: var(--font-body);
+    font-size: 2rem;
 }
 .blog-content{
-    background-color: var(--dark);
+    background-color: var(--light);
     padding: 15px;
     border-radius: 4px;
 }
@@ -114,8 +136,10 @@ p {
 
 .comments-title {
     font-size: 16px;
-    color: var(--light);
+    color: var(--dark);
     margin-bottom: 15px;
+    font-family: var(--font-header);
+    font-size: 2rem;
 }
 
 .be-ava-comment {
@@ -133,11 +157,13 @@ p {
 
 .be-comment-name {
     font-size: 13px;
-    color: var(--dark);
+    color: var(--light);
+    font-family: var(--font-header);
 }
 
 .be-comment-content a {
-    color: var(--light);
+    color: var(--dark);
+    font-family: var(--font-body);
 }
 
 .be-comment-time {
@@ -147,14 +173,16 @@ p {
 .be-comment-time {
     font-size: 11px;
     color: var(--light);
+    font-family: var(--font-body);
+    color:var(--primary1)
 }
 
 .be-comment-text {
     font-size: 13px;
     line-height: 18px;
     display: block;
-    background: var(--dark);
-    border: 1px solid #edeff2;
+    background: var(--light);
+    border: 1px solid var(--dark);
     padding: 15px 20px 20px 20px;
     border-radius: 5px;
     margin-bottom: 15px;
@@ -173,8 +201,8 @@ p {
     left: 16px;
     width: 48px;
     height: 48px;
-    background: var(--light);
-    color: var(--dark);
+    background: var(--dark);
+    color: var(--light);
     text-align: center;
     line-height: 50px;
     -webkit-border-top-left-radius: 2px;
@@ -189,14 +217,14 @@ p {
     font-size: 13px;
     line-height: 50px;
     font-weight: 400;
-    color: var(--light);
+    color: var(--dark);
     width: 100%;
     height: 50px;
     padding-left: 20px;
     padding-right: 20px;
-    border: 1px solid #edeff2;
+    border: 1px solid --dark;
     border-radius: 3px;
-    background-color: var(--dark);
+    background-color: var(--light);
 }
 
 .form-group textarea.form-input {

@@ -55,7 +55,6 @@ if (isset($_POST["submit"])){
             <p>Blog</p>
         </div>
     </div>
-
     <!-- blog -->
     <!-- php code -->
     <?php
@@ -81,13 +80,15 @@ if (isset($_POST["submit"])){
                     <!-- blog title -->
                     <h2>'. $row2["blog_entry_title"] .'</h2>
                     <!-- blog author-->
-                    <p><strong>Author: </strong>'. $row2["blog_entry_author"] .'</p>
+                    <h3>By <span style="color:var(--primary1)">'. $row2["blog_entry_author"] .'</span></h3>
                     <!-- blog content-->
                     <div class="blog-content">
                         <p align="justify">'. $row2["blog_entry_content"] .'</p>
                     </div>
                 
             ';
+
+            print '<hr/>';
 
             //Second loop for the comments per blog post
             $sql3 = "SELECT * FROM blog_comments WHERE blog_entry_id = '" . $row["blog_entry_id"] . "'";
@@ -99,7 +100,7 @@ if (isset($_POST["submit"])){
             if ($amount2 == 0){
                 print '
                 <div class="container" style="padding-top:30px; padding-bottom: 5px;">
-                <h2 style="text-align: center; max-width: 90%;">Seems like there are no comments on this blog yet! Check back in later.</h2>
+                <h2 style="text-align: center; max-width: 90%; font-size:3rem;">Seems like there are no comments on this blog yet!<br/>Check back in later.</h2>
                 <div class="be-comment-block">
                 <div class="be-comment">
                         <div class="be-comment-content">
@@ -108,7 +109,7 @@ if (isset($_POST["submit"])){
                 ';
             } else {
                 print '
-                <div class="container" style="padding-top:30px; padding-bottom: 5px;">
+                <div class="container" style="padding-top:5px; padding-bottom: 5px;">
                     <div class="be-comment-block">
                         <h1 class="comments-title">Comments ('. $amount2 .')</h1>
                 ';
@@ -156,7 +157,7 @@ if (isset($_POST["submit"])){
                         </div>
                         <input type="hidden" name="blogid" value="'. $row["blog_entry_id"] .'">
                         <div style="text-align: center;">
-                            <input type="submit" name="submit" style="display: inline-block; padding: 8px 50px; background-color: #007bff; color: white; border-radius: 5px; text-decoration: none;" class="btn btn-primary">
+                            <input type="submit" name="submit" style="display: inline-block; padding: 8px 50px; background-color: var(--primary1); color: var(--dark); border-radius: 5px; text-decoration: none; border-color:#00000000" class="btn btn-primary">
                         </div>
                     </div>
                 </form>
