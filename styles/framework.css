@@ -28,7 +28,7 @@ html{overflow-y:scroll; overflow-x:hidden;}
 .borderedbox{border:1px solid;}
 .overlay{position:relative; z-index:1;}
 .overlay::after{display:block; position:absolute; top:0; left:0; width:100%; height:100%; content:""; z-index:-1;}
-.bgded{background-position:top center; background-repeat:no-repeat; background-size:cover;}
+.bgded{background-position:top center; background-repeat:no-repeat; background-size:cover; height: 100vh;}
 .circle{border-radius:50%; background-clip:padding-box;}
 
 .btn{display:inline-block; padding:10px 20px 12px; text-transform:uppercase; border:1px solid;}
@@ -106,7 +106,9 @@ It should be used in conjunction with a second class or ID
 
 /* HTML 5 Overrides
 --------------------------------------------------------------------------------------------------------------- */
-address, article, aside, figcaption, figure, footer, header, main, nav, section{display:block; margin:0; padding:0;}
+address, article, aside, figcaption, figure, nav, section{display:block; margin:0; padding:0;}
+footer{display:block; margin:0; padding-left:52px; padding-right: 52px; padding-top:0px; padding-top:0px;}
+header{display:block; margin:0; padding-left:12px; padding-right: 32px; padding-top:0px; padding-top:0px;}
 
 
 /* Grid
