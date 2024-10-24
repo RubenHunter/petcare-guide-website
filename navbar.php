@@ -2,7 +2,7 @@
     <header id="header" class="hoc clear"> 
       <!-- ################################################################################################ -->
       <div id="logo" class="fl_left">
-        <h1><img src="images/demo/60x60.png" alt=""><a href="index.php">Petscare Guide</a></h1>
+        <h1><img src="images/logo.webp" alt="" id="logoimg"><a href="index.php">Petscare Guide</a></h1>
       </div>
       <nav id="mainav" class="fl_right">
         <ul class="clear">

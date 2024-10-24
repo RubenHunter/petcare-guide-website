@@ -295,6 +295,10 @@ input:focus, textarea:focus, *:required:focus{border-color:#A3BF00;}
 /* Header */
 #header #logo {
 	padding: 12px;
+	max-height: 70px;
+}
+#header #logoimg {
+	max-height: 80px;
 }
 #header #logo a{
 	color:inherit; 
