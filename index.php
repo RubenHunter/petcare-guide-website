@@ -63,6 +63,8 @@ Licence URI: http://www.os-templates.com/template-terms
             <h1 style="text-align:center; font-size:2.5em; margin-bottom:1em; color: black">Our Pet Care Guides</h1>
 
             <div class="pet-category">
+                <h2>Dogs</h2>
+                <h3>Loyal companions who need special care and attention</h3>
                 <div class="pet-grid">
                     <!-- Pet 1 -->
                     <div class="pet-card">
@@ -90,6 +92,70 @@ Licence URI: http://www.os-templates.com/template-terms
                     </div>
                 </div>
             </div>
+
+            <div class="pet-category">
+                <h2>Cats</h2>
+                <h3>Independent and affectionate friends</h3>
+                <div class="pet-grid">
+                    <!-- Pet 1 -->
+                    <div class="pet-card">
+                        <img src="images/cat1.jpg" alt="Pet 1">
+                        <h2>Buddy</h2>
+                        <p>Canis lupus familiaris</p>
+                    </div>
+                    <!-- Pet 2 -->
+                    <div class="pet-card">
+                        <img src="images/cat1.jpg" alt="Pet 2">
+                        <h2>Whiskers</h2>
+                        <p>Felis catus</p>
+                    </div>
+                    <!-- Pet 3 -->
+                    <div class="pet-card">
+                        <img src="images/cat1.jpg" alt="Pet 3">
+                        <h2>Chirpy</h2>
+                        <p>Melopsittacus undulatus</p>
+                    </div>
+                    <!-- Pet 4 -->
+                    <div class="pet-card">
+                        <img src="images/cat1.jpg" alt="Pet 4">
+                        <h2>Hopper</h2>
+                        <p>Oryctolagus cuniculus</p>
+                    </div>
+                </div>
+            </div>
+
+          <!--Voor nieuwe categorie copy past vanaf hier tot-->
+            <div class="pet-category">
+                <h2>Birds</h2>
+                <h3>Feathered friends who brighten our days</h3>
+                <div class="pet-grid">
+                    <!-- Pet 1 -->
+                    <div class="pet-card">
+                        <img src="images/bird1.jpg" alt="Pet 1">
+                        <h2>Buddy</h2>
+                        <p>Canis lupus familiaris</p>
+                    </div>
+                    <!-- Pet 2 -->
+                    <div class="pet-card">
+                        <img src="images/bird1.jpg" alt="Pet 2">
+                        <h2>Whiskers</h2>
+                        <p>Felis catus</p>
+                    </div>
+                    <!-- Pet 3 -->
+                    <div class="pet-card">
+                        <img src="images/bird1.jpg" alt="Pet 3">
+                        <h2>Chirpy</h2>
+                        <p>Melopsittacus undulatus</p>
+                    </div>
+                    <!-- Pet 4 -->
+                    <div class="pet-card">
+                        <img src="images/bird1.jpg" alt="Pet 4">
+                        <h2>Hopper</h2>
+                        <p>Oryctolagus cuniculus</p>
+                    </div>
+                </div>
+            </div>
+            <!--copy tot hier en paste onder en verander de h2 en h3 naar juiste info-->
 
         </div>
 

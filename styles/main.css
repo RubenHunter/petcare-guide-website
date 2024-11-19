@@ -236,11 +236,22 @@ hr {
 }
 
 /*CSS voor pet care guides list op main page*/
+.pet-category h2{
+    font-size:2em;
+    margin-bottom:0;
+}
+.pet-category h3{
+    font-size:1.2em;
+    margin-bottom:0;
+    color:gray;
+}
+
 .pet-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: 20px;
     padding: 20px;
+    margin-bottom: 1.5em;
 }
 .pet-card{
     border: 1px solid #ddd;
