@@ -7,10 +7,12 @@
       <nav id="mainav" class="fl_right">
         <ul class="clear">
           <li><a href="index.php">Home</a></li>
-          <li><a href="about.php">About</a></li>
+          <li><a href="over.php">About</a></li>
           <li><a href="blog.php">Blog</a></li>
-          <li><a href="wiki.php">Wiki</a></li>
-          <li><a href="more.php">More</a></li>
+          <li><a href="wie_is_wie.php">Wie</a></li>
+          <li><a href="interview.php">Interview</a></li>
+          <li><a href="promovideo.php">Promo</a></li>
+          <li><a href="webinar.php">Webinar</a></li>
           <!--<li><a class="drop" href="#">Pages</a>
             <ul>
               <li><a href="gallery.php">Gallery</a></li>

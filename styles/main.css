@@ -235,3 +235,27 @@ hr {
     padding-left: 70px;
 }
 
+/*CSS voor pet care guides list op main page*/
+.pet-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.pet-card{
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+.pet-card img{
+    width: 100%;
+    border-radius: 8px;
+}
+.pet-card h2{
+    margin: 10px 0;
+}
+.pet-card p{
+    color: gray;
+    font-style: italic;
+}
