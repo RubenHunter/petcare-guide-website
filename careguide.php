@@ -18,8 +18,37 @@ include "connect.php";
 </head>
 <body id="top">
 <?php
+if (isset($_GET['pet_name'])) {
+    $pet_name = $_GET['pet_name']; // Neem de naam van de url
+    print $pet_name;
+    //Neem alle informatie van de pet met dezelfde naam.
+    $sql = "SELECT * FROM pet_care_guides WHERE scientific_name = '".$pet_name."'";
+    $resultaat = $mysqli->query($sql);
+    $row = $resultaat->fetch_assoc();
+    //steek deze info nu in de juiste variables.
+    $name = $row["name"];
+    $scientific_name = $row["scientific_name"];
+    $banner = $row["banner_img"];
+    if ($banner == ""){
+        $banner = "bannerdog2.jpg";
+    }
+    $pet_img = $row["pet_img"];
+    $category = $row["category"];
+    $size = $row["size"];
+    $lifespan = $row["lifespan"];
+    $activity_level = $row["activity_level"];
+    $origin = $row["origin"];
+    $care_level = $row["care_level"];
+    $temperature_AND_humidity_range = $row["temperature&humidity_range"];
+    $description = $row["description"];
+    $diet = $row["diet"];
+    $how_to_care = $row["how_to_care"];
 
 
+} else{
+    print 'er is iets fout gegaan';
+    $banner = "bannerdog2.jpg";
+}
 ?>
 <!-- Top Background Image Wrapper -->
     <div class="overlay">
@@ -28,63 +57,88 @@ include "connect.php";
         include "navbar.php";
         ?>
         <!--Verander background url met php later-->
-        <div class="page-title petBanner" style="background: url('images/bannerdog2.jpg') no-repeat fixed 0 0;">
+        <div class="page-title petBanner" style="background: url('images/CareGuides/<?php echo $banner; ?>') no-repeat fixed 0 0;">
             <div class="container text-center">
-                <p><!--met php naam pet hier-->Test</p>
+                <p><!--met php naam pet hier--><?php echo $name; ?></p>
             </div>
         </div>
     </div>
 
     <!--Content pagina hier-->
-
-<div class="container" style="width: 75%">
-    <div class="pet-header">
-        <h1>German Shepherd</h1>
-        <p><em>Canis lupus familiaris</em></p>
-    </div>
-    <div class="CareGuideContainer">
-        <div class="image-container">
-            <img src="images/dog1.jpg" alt="German Shepherd">
+    <div class="container" style="width: 75%">
+        <div class="pet-header">
+            <h1><?php echo $name; ?></h1>
+            <p><em><?php echo $scientific_name; ?></em></p>
         </div>
+        <div class="CareGuideContainer">
+            <div class="image-container">
+                <img src="images/CareGuides/<?php echo $pet_img; ?>" alt="<?php echo $name; ?>">
+            </div>
 
-        <div class="info-container">
-            <div class="info-grid">
-                <div class="info-card">
-                    <span class="icon" data-tooltip="Name">🏷️</span>
-                    <span class="value">German Shepherd</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon" data-tooltip="Activity Level">🏃</span>
-                    <span class="value">High; needs 1–2 hours of daily exercise</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon" data-tooltip="Scientific Name">🧬</span>
-                    <span class="value">Canis lupus familiaris</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon"data-tooltip="Temperature&Humidity">🌡️</span>
-                    <span class="value">Comfortable at 59–77°F (15–25°C) indoors with a Moderate humidity (40–60%)</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon" data-tooltip="Size">📏</span>
-                    <span class="value">22–26 inches (55–65 cm)</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon" data-tooltip="Origin">🌍</span>
-                    <span class="value">Germany</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon" data-tooltip="Lifespan">⏳</span>
-                    <span class="value">9–13 years</span>
-                </div>
-                <div class="info-card">
-                    <span class="icon"data-tooltip="Care Level">🎓</span>
-                    <span class="value">Intermediate; requires training and socialization</span>
+            <div class="info-container">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="icon" data-tooltip="Name">🏷️</span>
+                        <span class="value"><?php echo $name; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon" data-tooltip="Activity Level">🏃</span>
+                        <span class="value"><?php echo $activity_level; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon" data-tooltip="Scientific Name">🧬</span>
+                        <span class="value"><?php echo $scientific_name; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon"data-tooltip="Temperature&Humidity">🌡️</span>
+                        <span class="value"><?php echo $temperature_AND_humidity_range; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon" data-tooltip="Size">📏</span>
+                        <span class="value"><?php echo $size; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon" data-tooltip="Origin">🌍</span>
+                        <span class="value"><?php echo $origin; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon" data-tooltip="Lifespan">⏳</span>
+                        <span class="value"><?php echo $lifespan; ?></span>
+                    </div>
+                    <div class="info-card">
+                        <span class="icon"data-tooltip="Care Level">🎓</span>
+                        <span class="value"><?php echo $care_level; ?></span>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <div class="sections-container">
+            <!-- Food Section -->
+            <div class="section food-section">
+                <h2>Food 🍖</h2>
+                <p>
+                    <?php echo $diet; ?>
+                </p>
+            </div>
+
+            <!-- How to Care Section -->
+            <div class="section care-section">
+                <h2>How to Care 🛁</h2>
+                <p>
+                    <?php echo $how_to_care; ?>
+                </p>
+            </div>
+
+            <!-- Description Section -->
+            <div class="section description-section">
+                <h2>Description 🎉</h2>
+                <p>
+                    <?php echo $description; ?>
+                </p>
+            </div>
+        </div>
     </div>
-</div>
 
 
 <div class="wrapper row4">

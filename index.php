@@ -67,11 +67,14 @@ Licence URI: http://www.os-templates.com/template-terms
                 <h3>Loyal companions who need special care and attention</h3>
                 <div class="pet-grid">
                     <!-- Pet 1 -->
-                    <div class="pet-card">
-                        <img src="images/dog1.jpg" alt="Pet 1">
-                        <h2>Buddy</h2>
-                        <p>Canis lupus familiaris</p>
-                    </div>
+                    <a href="careguide.php?pet_name=Canis lupus familiaris" style="text-decoration: none; color: inherit;">
+                        <div class="pet-card">
+                            <img src="images/dog1.jpg" alt="Pet 1">
+                            <h2>Buddy</h2>
+                            <p>Canis lupus familiaris</p>
+                        </div>
+                    </a>
+
                     <!-- Pet 2 -->
                     <div class="pet-card">
                         <img src="images/dog1.jpg" alt="Pet 2">
