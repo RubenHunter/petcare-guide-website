@@ -140,6 +140,60 @@ if (isset($_GET['pet_name'])) {
         </div>
     </div>
 
+    <!--Forum here-->
+    <div class="container" style="padding-top: 20px">
+        <h2 style=" text-align: center;
+    margin-bottom: 20px;
+    color: #333;">Forum for <?php echo htmlspecialchars($pet_name); ?></h2>
+        <div class="forum-section">
+            <form action="" method="post" class="forum-form">
+                <div class="form-left">
+                    <div class="form-group">
+                        <label for="poster_name">Your Name:</label>
+                        <input type="text" id="poster_name" name="poster_name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" placeholder="Enter the subject" required>
+                    </div>
+                </div>
+                <div class="form-right">
+                    <div class="form-group form-content">
+                        <label for="content">Content:</label>
+                        <textarea id="content" name="content" rows="5" placeholder="Enter your content" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="post-button">Post</button>
+            </form>
+
+            <div class="forum-posts">
+                <h3>All Posts for <?php echo htmlspecialchars($pet_name); ?></h3>
+                <?php
+                // Example PHP logic to fetch posts for the specific pet
+                $sql = "SELECT forum_post_poster, 	forum_post_title, forum_post_content FROM forum_post WHERE forum_post_pet = ?";
+                $stmt = $mysqli->prepare($sql);
+                $stmt->bind_param("s", $pet_name);
+                $stmt->execute();
+                $result = $stmt->get_result();
+
+                if ($result->num_rows > 0) {
+                    while ($row = $result->fetch_assoc()) {
+                        echo '<div class="forum-post">';
+                        echo '<p><strong>Poster:</strong> ' . htmlspecialchars($row['poster_name']) . '</p>';
+                        echo '<p><strong>Subject:</strong> ' . htmlspecialchars($row['subject']) . '</p>';
+                        echo '<p>' . nl2br(htmlspecialchars($row['content'])) . '</p>';
+                        echo '</div>';
+                    }
+                } else {
+                    echo '<p>No posts yet. Be the first to post about ' . htmlspecialchars($pet_name) . '!</p>';
+                }
+                ?>
+            </div>
+        </div>
+    </div>
+
+
+
 
 <div class="wrapper row4">
     <?php
