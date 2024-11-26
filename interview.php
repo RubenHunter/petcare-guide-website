@@ -32,7 +32,30 @@ include "connect.php";
 
     <!--Content pagina hier-->
     <div class="container">
-
+        <div class="video-wrapper">
+            <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block;">
+                <source src="promovideo/sample.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="transcription-section">
+            <h3 style="text-align: center; margin-top: 30px; margin-bottom: 20px;">Video Transcription</h3>
+            <div class="transcription-content">
+                <!--per <p> tag 1 persoon spreekt, <strong> tag voor de timestamp en <i> tag voor de naam van de spreker-->
+                <p>
+                    <strong>00:00–00:10: <i>Ruben:</i></strong> Welcome to our video about shelters. In this video, we will explore the importance of shelters for animals and how they provide safety and care.
+                </p>
+                <p>
+                    <strong>00:11–00:30: <i>Interviewie:</i></strong> Shelters play a crucial role in helping stray animals. They offer a safe space, medical attention, and sometimes even training to help animals find new homes.
+                </p>
+                <p>
+                    <strong>00:31–00:50: <i>Ashley:</i></strong> Here at [Shelter Name], we focus on rescuing, rehabilitating, and rehoming animals in need. You'll meet some of the amazing pets waiting for their forever homes.
+                </p>
+                <p>
+                    <strong>00:51–End: <i>Interviewie:</i></strong> Thank you for watching and learning about the role of shelters. Consider adopting or volunteering at your local shelter to make a difference!
+                </p>
+            </div>
+        </div>
     </div>
 
     <div class="wrapper row4">

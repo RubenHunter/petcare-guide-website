@@ -32,6 +32,15 @@ include "connect.php";
 
     <!--Content pagina hier-->
     <div class="container">
+        <div class="title-wrapper">
+            <h2 style="text-align: center; margin-bottom: 20px;">Topic: Shelters</h2>
+        </div>
+        <div class="video-wrapper">
+            <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block;">
+                <source src="promovideo/sample.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
 
     </div>
 
