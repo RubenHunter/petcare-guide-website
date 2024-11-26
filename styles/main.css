@@ -401,5 +401,48 @@ hr {
     display: none;
 }
 
+/*promovideo*/
+.title-wrapper h2 {
+    font-family: 'Poppins', sans-serif; /* Matches your site font */
+    font-size: 2rem;
+    color: #333; /* Adjust color as needed */
+    text-align: center;
+}
+.video-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*height: 80vh; /* Makes the video section 80% of the viewport height */
+}
 
+.responsive-video {
+    max-width: 100%;
+    height: auto;
+}
+
+.transcription-section {
+    background-color: #f9f9f9; /* Light gray background for contrast */
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.transcription-section h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #333; /* Adjust color to fit your site's theme */
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.transcription-content p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.transcription-content strong {
+    color: #333; /* Emphasize the timestamps */
+}
 
