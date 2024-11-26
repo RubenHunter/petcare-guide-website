@@ -32,8 +32,42 @@ include "connect.php";
 
     <!--Content pagina hier-->
     <div class="container">
+        <h1 style="text-align: center; font-size: 3em; margin-bottom: 2em; color: black; font-family: var(--font-title);">
+            Ons Team
+        </h1>
 
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+            <!-- Team Member 1 -->
+            <div style="text-align: center; max-width: 250px;">
+                <img src="images/bird1.jpg" alt="Team Member 1" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
+                    Ashley Vaneynde
+                </h2>
+                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Projectmanager</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Lievelingsdier: xxx</p>
+            </div>
+            <!-- Team Member 2 -->
+            <div style="text-align: center; max-width: 250px;">
+                <img src="images/cat1.jpg" alt="Team Member 2" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
+                    Ruben Moons
+                </h2>
+                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Hoofdontwikkelaar</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Lievelingsdier: xxx</p>
+            </div>
+            <!-- Team Member 3 -->
+            <div style="text-align: center; max-width: 250px;">
+                <img src="images/dog1.jpg" alt="Team Member 3" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
+                    Matti Lehtinen
+                </h2>
+                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Hoofdontwerper</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Lievelingsdier: xxx</p>
+            </div>
+        </div>
     </div>
+
+
 
     <div class="wrapper row4">
         <?php
