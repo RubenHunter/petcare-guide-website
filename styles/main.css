@@ -533,8 +533,14 @@ textarea {
 
 .forum-post p {
     margin: 5px 0;
+    font-size: 14px;
 }
 
 .forum-post strong {
     color: #333;
+}
+.forum-post span {
+    font-size: 16px;
+    margin-right: 5px;
+    cursor: default; /* Prevents the pointer cursor */
 }

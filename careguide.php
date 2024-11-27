@@ -49,6 +49,48 @@ if (isset($_GET['pet_name'])) {
     print 'er is iets fout gegaan';
     $banner = "bannerdog2.jpg";
 }
+
+if (isset($_POST["submit_forum"])){
+    $pet_name = $_POST["pet_name"];
+    $poster = $_POST["poster_name"];
+    $title = $_POST["subject"];
+    $content = $_POST["content"];
+    /*print $poster;
+    print $subject;
+    print $content;
+    print $pet_name;
+    */
+    $mysqli->query("SET time_zone = '+02:00';");
+
+    $sql = "INSERT INTO forum_post (forum_post_title, forum_post_pet, forum_post_poster, forum_post_content, post_date) VALUES ('".$title."', '".$pet_name."', '".$poster."', '".$content."', NOW())";
+    if ($mysqli->query($sql)) {
+    } else {
+        echo "Error: " . mysqli_error($mysqli);
+    }
+
+    // Redirect to the same page to avoid resubmission on refresh
+    header("Location: ?pet_name=" . urlencode($pet_name));
+    exit();
+}
+
+if (isset($_POST["submit_comment"])){
+    $pet_name = $_POST["pet_name"];
+    $comment_poster = $_POST["name_commenter"];
+    $comment = $_POST["comment_post"];
+    $forum_post_id = $_POST["forum_id"];
+
+    $mysqli->query("SET time_zone = '+02:00';");
+    $sql = "INSERT INTO forum_comments (forum_post_id, commenter_name, comment_content, comment_date) VALUES ('".$forum_post_id."', '".$comment_poster."', '".$comment."', NOW())";
+    if ($mysqli->query($sql)) {
+    } else {
+        echo "Error: " . mysqli_error($mysqli);
+    }
+
+    // Redirect to the same page to avoid resubmission on refresh
+    header("Location: ?pet_name=" . urlencode($pet_name));
+    exit();
+}
+
 ?>
 <!-- Top Background Image Wrapper -->
     <div class="overlay">
@@ -146,7 +188,9 @@ if (isset($_GET['pet_name'])) {
     margin-bottom: 20px;
     color: #333;">Forum for <?php echo htmlspecialchars($pet_name); ?></h2>
         <div class="forum-section">
-            <form action="" method="post" class="forum-form">
+            <form action="careguide.php" method="post" class="forum-form">
+                <input type="hidden" name="pet_name" value="<?php echo htmlspecialchars($pet_name); ?>">
+
                 <div class="form-left">
                     <div class="form-group">
                         <label for="poster_name">Your Name:</label>
@@ -163,63 +207,146 @@ if (isset($_GET['pet_name'])) {
                         <textarea id="content" name="content" rows="5" placeholder="Enter your content" required></textarea>
                     </div>
                 </div>
-                <button type="submit" class="post-button">Post</button>
+                <button type="submit" name="submit_forum" class="post-button">Post</button>
             </form>
 
             <div class="forum-posts">
                 <h3>All Posts for <?php echo htmlspecialchars($pet_name); ?></h3>
                 <?php
-                // Example PHP logic to fetch posts for the specific pet
-                $sql = "SELECT forum_post_poster, 	forum_post_title, forum_post_content FROM forum_post WHERE forum_post_pet = ?";
-                $stmt = $mysqli->prepare($sql);
-                $stmt->bind_param("s", $pet_name);
-                $stmt->execute();
-                $result = $stmt->get_result();
-
-                if ($result->num_rows > 0) {
-                    while ($row = $result->fetch_assoc()) {
-                        echo '<div class="forum-post">';
-                        echo '<p><strong>Poster:</strong> ' . htmlspecialchars($row['poster_name']) . '</p>';
-                        echo '<p><strong>Subject:</strong> ' . htmlspecialchars($row['subject']) . '</p>';
-                        echo '<p>' . nl2br(htmlspecialchars($row['content'])) . '</p>';
-                        echo '</div>';
-                    }
-                } else {
+                $sql = "SELECT * FROM forum_post WHERE forum_post_pet = '".$pet_name."'";
+                $resultaat = $mysqli->query($sql);
+                $aantal = "SELECT COUNT(*) FROM forum_post WHERE forum_post_pet = '".$pet_name."'";
+                $result = mysqli_query($mysqli, $aantal);
+                $rows = mysqli_fetch_row($result);
+                $amount = $rows[0];
+                if ($amount == 0){
                     echo '<p>No posts yet. Be the first to post about ' . htmlspecialchars($pet_name) . '!</p>';
+                }else{
+                    print '
+                    <div>
+                    ';
+                    while ($row = $resultaat->fetch_assoc()){
+                        $sql2 = "SELECT * FROM forum_post WHERE forum_post_id = '".$row["forum_post_id"]."'";
+                        $resultaat2 = $mysqli->query($sql2);
+                        $row2 = $resultaat2->fetch_assoc();
+                        print '
+                        <div class="forum-post">
+                            <p><span title="Subject/title">📋</span><strong>'.$row2["forum_post_title"].'</strong></p>
+                            <p><span title="Poster">✏️</span><i>'.$row2["forum_post_poster"].'</i></p>
+                            <p><span title="Pet">🐾</span><strong>'.$row2["forum_post_pet"].'</strong></p><hr>
+                            <p>'.$row2["forum_post_content"].'</p>
+                            <p><span title="Time Posted"></span>'.$row2["post_date"].'</p>
+                        </div>    
+                        ';
+
+                        //loop voor alle comments per forum post
+                        $sql3 = "SELECT * FROM forum_comments WHERE forum_post_id = '".$row["forum_post_id"]."'";
+                        $resultaat3 = $mysqli->query($sql3);
+                        $aantal2 = "SELECT COUNT(*) FROM forum_comments WHERE forum_post_id = '".$row["forum_post_id"]."'";
+                        $result2 = mysqli_query($mysqli, $aantal2);
+                        $rows2 = mysqli_fetch_row($result2);
+                        $amount2 = $rows2[0];
+                        if ($amount2 == 0){
+                            print '
+                            <div>
+                                <h3>Seems like there are no comments on this post yet! Be the first :)</h3>
+                                <div class="be-comment-block">
+                                    <div class="be-comment">
+                                        <div class="be-comment-content">
+                                        </div>
+                                    </div>
+                            ';
+                        }else{
+                            print '
+                            <div>
+                                <div class="be-comment-block">
+                                    <h1 class="comments-title"Comments ('.$amount2.')>
+                            ';
+                            while ($row3 = $resultaat3->fetch_assoc()){
+                                $sql4 = "SELECT * FROM forum_comments WHERE comment_id = '".$row3["comment_id"]."'";
+                                $resultaat4 = $mysqli->query($sql4);
+                                $row4 = $resultaat4->fetch_assoc();
+                                // Format the comment_date using PHP's date() function
+                                $formatted_date = date("F j, Y \a\\t g:ia", strtotime($row4["comment_date"]));
+
+                                print '
+                                    <div class="be-comment">
+                                        <div class="be-comment-content">
+                                            <span class="be-comment-name">
+                                                <a href="#"><b>'. $row4["commenter_name"] .'</b></a>
+                                            </span>
+                                            <span class="be-comment-time">
+                                                <i class="fa fa-clock-o"></i>
+                                                '. $formatted_date .'
+                                            </span>
+                                            <p class="be-comment-text">
+                                                '. $row4["comment_content"] .'
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                ';
+                            }
+                        }
+                        print '
+                            <form class="form-block" action="careguide.php" method="post">
+                            <input type="hidden" name="pet_name" value="'.$pet_name.'">
+                                    <div class="row">
+                                        <p>Leave your comment here.</p>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group fl_icon">
+                                                <div class="icon"><i class="fa fa-user"></i></div>
+                                                <input class="form-input" required="" type="text" placeholder="Your name" id="name_commenter" name="name_commenter" maxlength="255" minlength="1">
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <textarea class="form-input" required="" placeholder="Your Comment" id="comment_post" name="comment_post" maxlength="10000" minlength="1"></textarea>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" name="forum_id" value="'. $row["forum_post_id"] .'">
+                                        <div style="text-align: center;">
+                                            <input type="submit" name="submit_comment" style="display: inline-block; padding: 8px 50px; background-color: var(--primary1); color: var(--dark); border-radius: 5px; text-decoration: none; border-color:#00000000" class="btn btn-primary">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>    
+                            ';
+                    }
+                    print '</div>';
                 }
                 ?>
-            </div>
+
+
+    </div>
+
+    <div class="wrapper row4">
+        <?php
+        include "footer.php";
+        ?>
+    </div>
+    <!-- ################################################################################################ -->
+    <!-- ################################################################################################ -->
+    <!-- ################################################################################################ -->
+    <div class="wrapper row5">
+        <div id="copyright" class="hoc clear">
+            <!-- ################################################################################################ -->
+            <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
+            <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
+            <!-- ################################################################################################ -->
         </div>
     </div>
-
-
-
-
-<div class="wrapper row4">
-    <?php
-    include "footer.php";
-    ?>
-</div>
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<div class="wrapper row5">
-    <div id="copyright" class="hoc clear">
-        <!-- ################################################################################################ -->
-        <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-        <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-        <!-- ################################################################################################ -->
-    </div>
-</div>
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<!-- ################################################################################################ -->
-<a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
-<!-- JAVASCRIPTS -->
-<script src="scripts/jquery.min.js"></script>
-<script src="scripts/jquery.backtotop.js"></script>
-<script src="scripts/jquery.mobilemenu.js"></script>
-<script src='https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js'></script>
+    <!-- ################################################################################################ -->
+    <!-- ################################################################################################ -->
+    <!-- ################################################################################################ -->
+    <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
+    <!-- JAVASCRIPTS -->
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/jquery.backtotop.js"></script>
+    <script src="scripts/jquery.mobilemenu.js"></script>
+    <script src='https://netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js'></script>
 </body>
 </html>
 
