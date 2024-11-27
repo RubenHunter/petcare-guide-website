@@ -62,105 +62,71 @@ Licence URI: http://www.os-templates.com/template-terms
         <div class="container">
             <h1 style="text-align:center; font-size:2.5em; margin-bottom:1em; color: black">Our Pet Care Guides</h1>
 
-            <div class="pet-category">
-                <h2>Dogs</h2>
-                <h3>Loyal companions who need special care and attention</h3>
-                <div class="pet-grid">
-                    <!-- Pet 1 -->
-                    <a href="careguide.php?pet_name=Canis lupus familiaris" style="text-decoration: none; color: inherit;">
-                        <div class="pet-card">
-                            <img src="images/dog1.jpg" alt="Pet 1">
-                            <h2>Buddy</h2>
-                            <p>Canis lupus familiaris</p>
-                        </div>
-                    </a>
+            <?php
+            $sql = "SELECT * FROM pet_category";
+            $resultaat = $mysqli->query($sql);
+            $aantal = "SELECT COUNT(*) FROM pet_category";
+            $result = mysqli_query($mysqli, $aantal);
+            $rows = mysqli_fetch_row($result);
+            $amount = $rows[0];
+            if ($amount == 0) {
+                print '<h2>There are no pets</h2>';
+            }else{
+                while($row = $resultaat->fetch_assoc()){
+                    $sql2 = "SELECT * FROM pet_category WHERE category_id = '".$row["category_id"]."'";
+                    $resultaat2 = $mysqli->query($sql2);
+                    $row2 = $resultaat2->fetch_assoc();
+                    print '
+                    <div class="pet-category">
+                        <h2>'.$row["category_name"].'</h2>
+                        <h3>'.$row["category_description"].'</h3>
+                        <div class="pet-grid">
+                    ';
 
-                    <!-- Pet 2 -->
-                    <div class="pet-card">
-                        <img src="images/dog1.jpg" alt="Pet 2">
-                        <h2>Whiskers</h2>
-                        <p>Felis catus</p>
-                    </div>
-                    <!-- Pet 3 -->
-                    <div class="pet-card">
-                        <img src="images/dog1.jpg" alt="Pet 3">
-                        <h2>Chirpy</h2>
-                        <p>Melopsittacus undulatus</p>
-                    </div>
-                    <!-- Pet 4 -->
-                    <div class="pet-card">
-                        <img src="images/dog1.jpg" alt="Pet 4">
-                        <h2>Hopper</h2>
-                        <p>Oryctolagus cuniculus</p>
-                    </div>
-                </div>
-            </div>
+                    $sql3 = "SELECT * FROM pet_care_guides WHERE category = '".$row["category_name"]."'";
+                    $resultaat3 = $mysqli->query($sql3);
+                    $aantal2 = "SELECT COUNT(*) FROM pet_care_guides WHERE category = '".$row["category_name"]."'";
+                    $result2 = mysqli_query($mysqli, $aantal2);
+                    $rows2 = mysqli_fetch_row($result2);
+                    $amount2 = $rows2[0];
+                    if ($amount2 == 0){
+                        print '
+                         <h2>There are no pets in this category available yet.</h2>
+                             
+                         </div>
+                        
+                         
+                        ';
+                    }else{
+                        while($row3 = $resultaat3->fetch_assoc()){
 
-            <div class="pet-category">
-                <h2>Cats</h2>
-                <h3>Independent and affectionate friends</h3>
-                <div class="pet-grid">
-                    <!-- Pet 1 -->
-                    <div class="pet-card">
-                        <img src="images/cat1.jpg" alt="Pet 1">
-                        <h2>Buddy</h2>
-                        <p>Canis lupus familiaris</p>
-                    </div>
-                    <!-- Pet 2 -->
-                    <div class="pet-card">
-                        <img src="images/cat1.jpg" alt="Pet 2">
-                        <h2>Whiskers</h2>
-                        <p>Felis catus</p>
-                    </div>
-                    <!-- Pet 3 -->
-                    <div class="pet-card">
-                        <img src="images/cat1.jpg" alt="Pet 3">
-                        <h2>Chirpy</h2>
-                        <p>Melopsittacus undulatus</p>
-                    </div>
-                    <!-- Pet 4 -->
-                    <div class="pet-card">
-                        <img src="images/cat1.jpg" alt="Pet 4">
-                        <h2>Hopper</h2>
-                        <p>Oryctolagus cuniculus</p>
-                    </div>
-                </div>
-            </div>
+                            $sql4 = "SELECT * FROM pet_care_guides WHERE id = '".$row3["id"]."'";
+                            $resultaat4 = $mysqli->query($sql4);
+                            $row4 = $resultaat4->fetch_assoc();
 
-          <!--Voor nieuwe categorie copy past vanaf hier tot-->
-            <div class="pet-category">
-                <h2>Birds</h2>
-                <h3>Feathered friends who brighten our days</h3>
-                <div class="pet-grid">
-                    <!-- Pet 1 -->
-                    <div class="pet-card">
-                        <img src="images/bird1.jpg" alt="Pet 1">
-                        <h2>Buddy</h2>
-                        <p>Canis lupus familiaris</p>
-                    </div>
-                    <!-- Pet 2 -->
-                    <div class="pet-card">
-                        <img src="images/bird1.jpg" alt="Pet 2">
-                        <h2>Whiskers</h2>
-                        <p>Felis catus</p>
-                    </div>
-                    <!-- Pet 3 -->
-                    <div class="pet-card">
-                        <img src="images/bird1.jpg" alt="Pet 3">
-                        <h2>Chirpy</h2>
-                        <p>Melopsittacus undulatus</p>
-                    </div>
-                    <!-- Pet 4 -->
-                    <div class="pet-card">
-                        <img src="images/bird1.jpg" alt="Pet 4">
-                        <h2>Hopper</h2>
-                        <p>Oryctolagus cuniculus</p>
-                    </div>
-                </div>
-            </div>
-            <!--copy tot hier en paste onder en verander de h2 en h3 naar juiste info-->
+                            print '
+                            <a href="careguide.php?pet_name='.$row4["scientific_name"].'" style="text-decoration: none; color: inherit;">
+                                <div class="pet-card">
+                                    <img src="images/dog1.jpg" alt="Pet 1">
+                                    <h2>'.$row4["name"].'</h2>
+                                    <p>'.$row4["scientific_name"].'</p>
+                                </div>
+                            </a>
+                            </div>
+                            ';
+                        }
+                    }
+                    print '</div>';
 
-        </div>
+                }
+
+            }
+            print '</div>';
+
+
+            ?>
+
+
 
 
     <div class="wrapper row4">
