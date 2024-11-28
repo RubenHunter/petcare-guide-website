@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Nov 25, 2024 at 07:54 PM
+-- Generation Time: Nov 28, 2024 at 11:34 PM
 -- Server version: 8.3.0
 -- PHP Version: 8.2.18
 
@@ -83,6 +83,33 @@ INSERT INTO `blog_entry` (`blog_entry_id`, `blog_entry_title`, `blog_entry_autho
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `forum_comments`
+--
+
+DROP TABLE IF EXISTS `forum_comments`;
+CREATE TABLE IF NOT EXISTS `forum_comments` (
+  `comment_id` int NOT NULL AUTO_INCREMENT,
+  `forum_post_id` int DEFAULT NULL COMMENT 'forum_post_id(forum_post)',
+  `commenter_name` varchar(200) COLLATE utf8mb4_0900_as_ci NOT NULL,
+  `comment_content` text COLLATE utf8mb4_0900_as_ci NOT NULL,
+  `comment_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`comment_id`),
+  KEY `forum_post_id` (`forum_post_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_ci;
+
+--
+-- Dumping data for table `forum_comments`
+--
+
+INSERT INTO `forum_comments` (`comment_id`, `forum_post_id`, `commenter_name`, `comment_content`, `comment_date`) VALUES
+(1, 2, 'rubenComment', 'test123 lol', '2024-11-27 00:17:57'),
+(2, 2, 'rubenComment2', 'test123 lol22', '2024-11-27 00:19:20'),
+(3, 2, 'comment 3', 'nog eentje', '2024-11-27 00:20:42'),
+(4, 1, 'test omment1', 'test omment1', '2024-11-28 23:27:40');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `forum_post`
 --
 
@@ -93,8 +120,17 @@ CREATE TABLE IF NOT EXISTS `forum_post` (
   `forum_post_pet` varchar(50) COLLATE utf8mb4_general_ci DEFAULT 'Not specified' COMMENT 'the specific pet the post is about',
   `forum_post_poster` varchar(75) COLLATE utf8mb4_general_ci DEFAULT 'Anonymous',
   `forum_post_content` varchar(5000) COLLATE utf8mb4_general_ci NOT NULL,
+  `post_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`forum_post_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='No links with accounts to keep it simple';
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='No links with accounts to keep it simple';
+
+--
+-- Dumping data for table `forum_post`
+--
+
+INSERT INTO `forum_post` (`forum_post_id`, `forum_post_title`, `forum_post_pet`, `forum_post_poster`, `forum_post_content`, `post_date`) VALUES
+(1, 'ruben hiuer', 'Canis lupus familiaris', 'test1', 'test123', '2024-11-26 21:50:08'),
+(2, 'timestamp', 'Canis lupus familiaris', 'ruben', 'testtest 26/11/2024 22:51', '2024-11-26 21:51:39');
 
 -- --------------------------------------------------------
 
@@ -128,6 +164,29 @@ CREATE TABLE IF NOT EXISTS `pet_care_guides` (
 
 INSERT INTO `pet_care_guides` (`id`, `name`, `scientific_name`, `banner_img`, `pet_img`, `category`, `size`, `lifespan`, `activity_level`, `origin`, `care_level`, `temperature&humidity_range`, `description`, `diet`, `how_to_care`) VALUES
 (1, 'German Shepherd', 'Canis lupus familiaris', 'BANNER_Canis lupus familiaris', 'Canis lupus familiaris', 'Dogs', '55-65cm (22-26 inches)', '17 - 20 years', 'High; needs 1–2 hours of daily exercise', 'Germany', 'Intermediate; requires training and socialization', 'Comfortable at 59–77°F (15–25°C) indoors and Moderate humidity (40–60%)', ' German Shepherds originated in Germany during the late 19th century. Known for their intelligence, they have been popular as working dogs in police and military roles. Fun fact: The breed\'s popularity skyrocketed after the success of the movie *Rin Tin Tin*.', 'German Shepherds require a balanced diet of high-quality protein, fats, and carbohydrates. Avoid giving them chocolate, onions, or grapes as these can be toxic. Puppies should eat 3–4 small meals a day, while adults can have 1–2 larger meals.', 'Groom your German Shepherd weekly to maintain their coat and reduce shedding. Regular exercise, such as daily walks or playtime, is essential. Start training early to establish good behavior and consider socialization with other pets and humans.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pet_category`
+--
+
+DROP TABLE IF EXISTS `pet_category`;
+CREATE TABLE IF NOT EXISTS `pet_category` (
+  `category_id` int NOT NULL AUTO_INCREMENT,
+  `category_name` varchar(150) COLLATE utf8mb4_0900_as_ci NOT NULL,
+  `category_description` text COLLATE utf8mb4_0900_as_ci,
+  PRIMARY KEY (`category_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_ci;
+
+--
+-- Dumping data for table `pet_category`
+--
+
+INSERT INTO `pet_category` (`category_id`, `category_name`, `category_description`) VALUES
+(1, 'Dogs', 'Loyal companions who need special care and attention'),
+(2, 'Cats', 'Independent and affectionate friends'),
+(3, 'Birds', 'Feathered friends who brighten our days');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

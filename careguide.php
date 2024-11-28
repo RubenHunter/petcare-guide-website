@@ -20,7 +20,7 @@ include "connect.php";
 <?php
 if (isset($_GET['pet_name'])) {
     $pet_name = $_GET['pet_name']; // Neem de naam van de url
-    print $pet_name;
+    //print $pet_name;
     //Neem alle informatie van de pet met dezelfde naam.
     $sql = "SELECT * FROM pet_care_guides WHERE scientific_name = '".$pet_name."'";
     $resultaat = $mysqli->query($sql);
@@ -108,6 +108,7 @@ if (isset($_POST["submit_comment"])){
 
     <!--Content pagina hier-->
     <div class="container" style="width: 75%">
+        <!--TODO: breadcrumbs met scroll links to id-->
         <div class="pet-header">
             <h1><?php echo $name; ?></h1>
             <p><em><?php echo $scientific_name; ?></em></p>
@@ -198,13 +199,13 @@ if (isset($_POST["submit_comment"])){
                     </div>
                     <div class="form-group">
                         <label for="subject">Subject:</label>
-                        <input type="text" id="subject" name="subject" placeholder="Enter the subject" required>
+                        <input type="text" id="subject" name="subject" placeholder="Enter the subject title" required>
                     </div>
                 </div>
                 <div class="form-right">
                     <div class="form-group form-content">
                         <label for="content">Content:</label>
-                        <textarea id="content" name="content" rows="5" placeholder="Enter your content" required></textarea>
+                        <textarea id="content" name="content" rows="5" placeholder="Enter your post content" required></textarea>
                     </div>
                 </div>
                 <button type="submit" name="submit_forum" class="post-button">Post</button>
@@ -269,6 +270,7 @@ if (isset($_POST["submit_comment"])){
                                 // Format the comment_date using PHP's date() function
                                 $formatted_date = date("F j, Y \a\\t g:ia", strtotime($row4["comment_date"]));
 
+                                //TODO: border comment weg en shadowbox gebruiken
                                 print '
                                     <div class="be-comment">
                                         <div class="be-comment-content">

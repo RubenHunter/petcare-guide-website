@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: sql309.infinityfree.com
--- Generation Time: Nov 25, 2024 at 02:50 PM
+-- Generation Time: Nov 28, 2024 at 06:54 PM
 -- Server version: 10.6.19-MariaDB
 -- PHP Version: 7.2.22
 
@@ -79,6 +79,27 @@ INSERT INTO `blog_entry` (`blog_entry_id`, `blog_entry_title`, `blog_entry_autho
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `forum_comments`
+--
+
+CREATE TABLE `forum_comments` (
+  `comment_id` int(11) NOT NULL,
+  `forum_post_id` int(11) DEFAULT NULL COMMENT 'forum_post_id(forum_post)',
+  `commenter_name` varchar(200) NOT NULL,
+  `comment_content` text NOT NULL,
+  `comment_date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `forum_comments`
+--
+
+INSERT INTO `forum_comments` (`comment_id`, `forum_post_id`, `commenter_name`, `comment_content`, `comment_date`) VALUES
+(5, 1, 'first comment', 'wow so nice', '2024-11-28 23:53:15');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `forum_post`
 --
 
@@ -87,8 +108,69 @@ CREATE TABLE `forum_post` (
   `forum_post_title` varchar(75) NOT NULL,
   `forum_post_pet` varchar(50) DEFAULT 'Not specified' COMMENT 'the specific pet the post is about',
   `forum_post_poster` varchar(75) DEFAULT 'Anonymous',
-  `forum_post_content` varchar(5000) NOT NULL
+  `forum_post_content` varchar(5000) NOT NULL,
+  `post_date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='No links with accounts to keep it simple';
+
+--
+-- Dumping data for table `forum_post`
+--
+
+INSERT INTO `forum_post` (`forum_post_id`, `forum_post_title`, `forum_post_pet`, `forum_post_poster`, `forum_post_content`, `post_date`) VALUES
+(1, 'ruben hiuer', 'Canis lupus familiaris', 'test1', 'test123', '2024-11-27 05:50:08'),
+(2, 'timestamp', 'Canis lupus familiaris', 'ruben', 'testtest 26/11/2024 22:51', '2024-11-27 05:51:39');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pet_care_guides`
+--
+
+CREATE TABLE `pet_care_guides` (
+  `id` int(11) NOT NULL,
+  `name` varchar(75) NOT NULL,
+  `scientific_name` varchar(200) NOT NULL,
+  `banner_img` varchar(50) NOT NULL,
+  `pet_img` varchar(50) NOT NULL,
+  `category` varchar(25) NOT NULL,
+  `size` varchar(35) NOT NULL,
+  `lifespan` varchar(20) NOT NULL,
+  `activity_level` varchar(150) NOT NULL COMMENT 'Low, Medium, High :uitleg (needs 1-2 hours of daily excercise)',
+  `origin` varchar(25) DEFAULT NULL COMMENT 'country',
+  `care_level` varchar(200) NOT NULL COMMENT 'Beginner, Intermediate, Advanced: uitleg (requires training and socialization)',
+  `temperature&humidity_range` varchar(240) DEFAULT NULL COMMENT 'vb: Comfortable at 59–77°F (15–25°C) indoors with a Moderate humidity (40–60%)',
+  `description` text DEFAULT NULL COMMENT 'paragraph (beetje meer uitleg en origin story)',
+  `diet` text DEFAULT NULL COMMENT 'paragraph (What it eats)',
+  `how_to_care` text DEFAULT NULL COMMENT 'paragraph (how to train, groom, excercise etc)'
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `pet_care_guides`
+--
+
+INSERT INTO `pet_care_guides` (`id`, `name`, `scientific_name`, `banner_img`, `pet_img`, `category`, `size`, `lifespan`, `activity_level`, `origin`, `care_level`, `temperature&humidity_range`, `description`, `diet`, `how_to_care`) VALUES
+(1, 'German Shepherd', 'Canis lupus familiaris', 'BANNER_Canis_lupus_familiaris.jpg', 'Canis_lupus_familiaris.jpg', 'Dogs', '55-65cm (22-26 inches)', '17 - 20 years', 'High; needs 1–2 hours of daily exercise', 'Germany', 'Intermediate; requires training and socialization', 'Comfortable at 59–77°F (15–25°C) indoors and Moderate humidity (40–60%)', ' German Shepherds originated in Germany during the late 19th century. Known for their intelligence, they have been popular as working dogs in police and military roles. Fun fact: The breed\'s popularity skyrocketed after the success of the movie *Rin Tin Tin*.', 'German Shepherds require a balanced diet of high-quality protein, fats, and carbohydrates. Avoid giving them chocolate, onions, or grapes as these can be toxic. Puppies should eat 3–4 small meals a day, while adults can have 1–2 larger meals.', 'Groom your German Shepherd weekly to maintain their coat and reduce shedding. Regular exercise, such as daily walks or playtime, is essential. Start training early to establish good behavior and consider socialization with other pets and humans.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pet_category`
+--
+
+CREATE TABLE `pet_category` (
+  `category_id` int(11) NOT NULL,
+  `category_name` varchar(150) NOT NULL,
+  `category_description` text DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `pet_category`
+--
+
+INSERT INTO `pet_category` (`category_id`, `category_name`, `category_description`) VALUES
+(1, 'Dogs', 'Loyal companions who need special care and attention'),
+(2, 'Cats', 'Independent and affectionate friends'),
+(3, 'Birds', 'Feathered friends who brighten our days');
 
 --
 -- Indexes for dumped tables
@@ -108,10 +190,29 @@ ALTER TABLE `blog_entry`
   ADD PRIMARY KEY (`blog_entry_id`);
 
 --
+-- Indexes for table `forum_comments`
+--
+ALTER TABLE `forum_comments`
+  ADD PRIMARY KEY (`comment_id`),
+  ADD KEY `forum_post_id` (`forum_post_id`);
+
+--
 -- Indexes for table `forum_post`
 --
 ALTER TABLE `forum_post`
   ADD PRIMARY KEY (`forum_post_id`);
+
+--
+-- Indexes for table `pet_care_guides`
+--
+ALTER TABLE `pet_care_guides`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `pet_category`
+--
+ALTER TABLE `pet_category`
+  ADD PRIMARY KEY (`category_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -130,10 +231,28 @@ ALTER TABLE `blog_entry`
   MODIFY `blog_entry_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
+-- AUTO_INCREMENT for table `forum_comments`
+--
+ALTER TABLE `forum_comments`
+  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT for table `forum_post`
 --
 ALTER TABLE `forum_post`
-  MODIFY `forum_post_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `forum_post_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `pet_care_guides`
+--
+ALTER TABLE `pet_care_guides`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `pet_category`
+--
+ALTER TABLE `pet_category`
+  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
