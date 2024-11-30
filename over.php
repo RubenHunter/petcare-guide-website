@@ -33,7 +33,7 @@ include "connect.php";
     <!--Content pagina hier-->
     <div class="about-container">
         <div class="row-about">
-            <div class="column">
+            <div class="column-about">
                 <div class="about-mission">
                     <h1 class="about-h1">Onze Missie</h1>
                     <p class="about-p">
@@ -44,7 +44,7 @@ include "connect.php";
                     </p>
                 </div>
             </div>
-            <div class="column">
+            <div class="column-about">
                 <div class="why-careguides">
                     <h1 class="about-h1">Waarom Careguides?</h1>
                     <p class="about-p">
@@ -57,7 +57,7 @@ include "connect.php";
             </div>
         </div>
         <div class="row-about">
-            <div class="column">
+            <div class="column-about">
                 <div class="happy-pets">
                     <h1 class="about-h1">Happy Pets, Happy Life</h1>
                     <p class="about-p">
@@ -67,7 +67,7 @@ include "connect.php";
                     </p>
                 </div>
             </div>
-            <div class="column">
+            <div class="column-about">
                 <div class="happy-pets-image">
                     <img src="images/dog_hug.jpg" alt="Hond knuffel">
                 </div>
