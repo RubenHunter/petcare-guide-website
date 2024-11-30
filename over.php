@@ -25,7 +25,7 @@ include "connect.php";
 
         <div class="page-title foodBanner">
             <div class="container text-center">
-                <p>Over Ons</p>
+                <p class="about-p">Over Ons</p>
             </div>
         </div>
     </div>
@@ -33,45 +33,48 @@ include "connect.php";
     <!--Content pagina hier-->
     <div class="about-container">
         <div class="row-about">
-            <div class="about-mission">
-                <h1 style="text-align: center; font-size: 3em; margin-bottom: 2em; color: black; font-family: var(--font-title);">
-                    Onze Missie
-                </h1>
-                <p style="font-family: var(--font-body);">
-                    Als Caregivers hebben wij het op ons genomen om op een eenvoudige manier betrouwbare
-                    informatie aan te bieden aan huisdiereigenaren wereldwijd. We vinden dat elk huisdier de
-                    best mogelijke zorg verdient. Daarom hebben we zorgvuldig samengestelde careguides ontwikkeld,
-                    vol met praktische tips en advies, zodat jouw dier zijn beste leven kan leiden.
-                </p>
+            <div class="column">
+                <div class="about-mission">
+                    <h1 class="about-h1">Onze Missie</h1>
+                    <p class="about-p">
+                        Als Caregivers hebben wij het op ons genomen om op een eenvoudige manier betrouwbare
+                        informatie aan te bieden aan huisdiereigenaren wereldwijd. We vinden dat elk huisdier de
+                        best mogelijke zorg verdient. Daarom hebben we zorgvuldig samengestelde careguides ontwikkeld,
+                        vol met praktische tips en advies, zodat jouw dier zijn beste leven kan leiden.
+                    </p>
+                </div>
             </div>
-            <div class="why-careguides">
-                <h1 style="text-align: center; font-size: 3em; margin-bottom: 2em; color: black; font-family: var(--font-title);">
-                    Waarom Careguides?
-                </h1>
-                <p style="font-family: var(--font-body);">
-                    Als huisdiereigenaren zelf, hebben we al vaak gemerkt dat er online vaak verwarrende of zelfs
-                    tegenstrijdige informatie te vinden is over huisdierverzorging. Dit kan frustrerend zijn, en
-                    soms zelfs schadelijk voor je huisdier. Onze careguides zijn speciaal ontworpen om die zorgen
-                    weg te nemen.
-                </p>
+            <div class="column">
+                <div class="why-careguides">
+                    <h1 class="about-h1">Waarom Careguides?</h1>
+                    <p class="about-p">
+                        Als huisdiereigenaren zelf, hebben we al vaak gemerkt dat er online vaak verwarrende of zelfs
+                        tegenstrijdige informatie te vinden is over huisdierverzorging. Dit kan frustrerend zijn, en
+                        soms zelfs schadelijk voor je huisdier. Onze careguides zijn speciaal ontworpen om die zorgen
+                        weg te nemen.
+                    </p>
+                </div>
             </div>
         </div>
         <div class="row-about">
-            <div class="happy-pets">
-                <h1 style="text-align: center; font-size: 3em; margin-bottom: 2em; color: black; font-family: var(--font-title);">
-                    Happy Pets, Happy Life
-                </h1>
-                <p style="font-family: var(--font-body);">
-                    Gelukkige huisdieren maken gelukkige baasjes. Met onze careguides willen we ervoor zorgen dat
-                    jij en je huisdier samen kunnen genieten van een gelukkig en comfortabel leven.<br><br>
-                    Bedankt dat je deel uitmaakt van de Caregivers familie. Samen kunnen we het verschil maken! 🐾
-                </p>
+            <div class="column">
+                <div class="happy-pets">
+                    <h1 class="about-h1">Happy Pets, Happy Life</h1>
+                    <p class="about-p">
+                        Gelukkige huisdieren maken gelukkige baasjes. Met onze careguides willen we ervoor zorgen dat
+                        jij en je huisdier samen kunnen genieten van een gelukkig en comfortabel leven.<br><br>
+                        Bedankt dat je deel uitmaakt van de Caregivers familie. Samen kunnen we het verschil maken! 🐾
+                    </p>
+                </div>
             </div>
-            <div class="happy-pets-image">
-                <img src="images/dog_hug.jpg" alt="Hond knuffel" style="width: 100%; border-radius: 8px;">
+            <div class="column">
+                <div class="happy-pets-image">
+                    <img src="images/dog_hug.jpg" alt="Hond knuffel">
+                </div>
             </div>
         </div>
     </div>
+
 
 
 

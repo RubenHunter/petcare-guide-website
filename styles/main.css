@@ -544,3 +544,51 @@ textarea {
     margin-right: 5px;
     cursor: default; /* Prevents the pointer cursor */
 }
+
+/*About Page*/
+.about-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    max-width: 75%;
+    margin: 0 auto;
+}
+
+.row-about {
+    display: flex;
+    gap: 2em;
+}
+
+.column {
+    flex: 1;
+}
+
+.about-h1 {
+    text-align: center;
+    font-size: 3em;
+    margin-bottom: 1em;
+    color: black;
+    font-family: var(--font-title);
+}
+
+.about-p {
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+.why-careguides {
+    margin-top: auto;
+    transform: translateY(100%);
+}
+
+.happy-pets {
+    margin-top: auto;
+    transform: translateY(40%);
+}
+
+.happy-pets-image img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 320px;
+    margin-bottom: 50px;
+}
