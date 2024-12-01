@@ -33,8 +33,8 @@ include "connect.php";
     <!--Content pagina hier-->
     <div class="container">
         <div class="video-wrapper">
-            <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block;">
-                <source src="promovideo/sample.mp4" type="video/mp4">
+            <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block; border-radius: 10px">
+                <source src="promovideo/placeholder.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
