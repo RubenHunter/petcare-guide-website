@@ -11,15 +11,15 @@
     --light: #F2F2F2;
     --dark: #333333;
 
-	--font-title: "Quicksand";
-	--font-header: "Poppins";
-	--font-body: "Open Sans"
+    --font-title: "Quicksand";
+    --font-header: "Poppins";
+    --font-body: "Open Sans"
 }
 
 body {
     margin: 0;
     font-family: var(--font-body), sans-serif;
-    background-color: var(--light)!important;
+    background-color: var(--light) !important;
 }
 
 p {
@@ -28,7 +28,7 @@ p {
 
 hr {
     display: block;
-    height: 2px!important;
+    height: 2px !important;
     background-color: #8ABF88;
     color: var(--accent);
     border: 0;
@@ -98,7 +98,7 @@ hr {
 
 
 /*blog*/
-.blog-entry{
+.blog-entry {
     border-radius: 10px;
     padding: 46px;
     box-shadow: 2px 2px 2rem rgba(0, 0, 0, 0.8);
@@ -106,25 +106,29 @@ hr {
     background-color: var(--light);
     color: var(--dark);
 }
-.blog-entry h2{
+
+.blog-entry h2 {
     margin-top: 0;
     padding-left: 10px;
     font-family: var(--font-title);
     font-size: 5rem;
     font-weight: normal;
 }
-.blog-entry h3{
+
+.blog-entry h3 {
     padding: 10px;
     font-family: var(--font-title);
     font-size: 4rem;
     font-weight: normal;
 }
-.blog-entry p{
+
+.blog-entry p {
     padding: 10px;
     font-family: var(--font-body);
     font-size: 2rem;
 }
-.blog-content{
+
+.blog-content {
     background-color: var(--light);
     padding: 15px;
     border-radius: 4px;
@@ -174,7 +178,7 @@ hr {
     font-size: 11px;
     color: var(--light);
     font-family: var(--font-body);
-    color:var(--primary1)
+    color: var(--primary1)
 }
 
 .be-comment-text {
@@ -189,7 +193,7 @@ hr {
     width: 99%;
 }
 
-.form-block p{
+.form-block p {
     margin-top: 20px;
     margin-left: 20px;
 
@@ -236,37 +240,42 @@ hr {
 }
 
 /*CSS voor pet care guides list op main page*/
-.pet-category h2{
-    font-size:2em;
-    margin-bottom:0;
-}
-.pet-category h3{
-    font-size:1.2em;
-    margin-bottom:0;
-    color:gray;
+.pet-category h2 {
+    font-size: 2em;
+    margin-bottom: 0;
 }
 
-.pet-grid{
+.pet-category h3 {
+    font-size: 1.2em;
+    margin-bottom: 0;
+    color: gray;
+}
+
+.pet-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: 20px;
     padding: 20px;
     margin-bottom: 1.5em;
 }
-.pet-card{
+
+.pet-card {
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 10px;
     text-align: center;
 }
-.pet-card img{
+
+.pet-card img {
     width: 100%;
     border-radius: 8px;
 }
-.pet-card h2{
+
+.pet-card h2 {
     margin: 10px 0;
 }
-.pet-card p{
+
+.pet-card p {
     color: gray;
     font-style: italic;
 }
@@ -279,6 +288,7 @@ hr {
     /*background: url(../images/bannerdog2.jpg) no-repeat fixed 0 0;*/
     position: relative;
 }
+
 .CareGuideContainer {
     display: flex;
     justify-content: space-between;
@@ -288,6 +298,7 @@ hr {
     max-width: 1700px;
     margin: 0 auto;
 }
+
 /* Image Styling */
 .image-container {
     flex: 0 0 40%;
@@ -408,6 +419,7 @@ hr {
     color: #333; /* Adjust color as needed */
     text-align: center;
 }
+
 .video-wrapper {
     display: flex;
     justify-content: center;
@@ -495,11 +507,13 @@ input[type="text"], textarea {
     border-radius: 4px;
     font-size: 16px;
 }
+
 textarea {
     resize: none;
     height: 100%;
 }
-.form-content{
+
+.form-content {
     height: 92%;
 }
 
@@ -511,7 +525,7 @@ textarea {
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    width:97%;
+    width: 97%;
 }
 
 .post-button:hover {
@@ -539,6 +553,7 @@ textarea {
 .forum-post strong {
     color: #333;
 }
+
 .forum-post span {
     font-size: 16px;
     margin-right: 5px;
