@@ -14,6 +14,7 @@ include "connect.php";
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
 <body id="top">
 <!-- Top Background Image Wrapper -->
@@ -28,16 +29,21 @@ include "connect.php";
                 <p>Webinar</p>
             </div>
         </div>
+        <div class="scroll-arrow">
+            <a href="#target-section">
+                <span>&#x2193;</span> Click to Scroll
+            </a>
+        </div>
     </div>
 
     <!--Content pagina hier-->
-    <div class="container">
+    <div class="container" id="target-section">
         <div class="title-wrapper">
             <h2 style="text-align: center; margin-bottom: 20px;">Webinar: The Overpopulation of Animal Shelters</h2>
         </div>
         <div class="video-wrapper">
             <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block;">
-                <source src="promovideo/placeholder.mp4" type="video/mp4">
+                <source src="webinar/Webinar_final.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
@@ -52,14 +58,7 @@ include "connect.php";
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <!-- ################################################################################################ -->
-            <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-            <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-            <!-- ################################################################################################ -->
-        </div>
-    </div>
+
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->

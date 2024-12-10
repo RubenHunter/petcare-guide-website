@@ -19,3 +19,28 @@ jQuery(window).scroll(function () {
         jQuery("#backtotop").removeClass("visible");
     }
 });
+
+
+document.querySelector('.scroll-arrow a').addEventListener('click', function (event) {
+    event.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    target.scrollIntoView({
+        behavior: 'smooth'
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const scrollArrow = document.querySelector('.scroll-arrow');
+
+    // Hide the arrow when clicked
+    scrollArrow.addEventListener('click', function () {
+        scrollArrow.style.display = 'none';
+    });
+
+    // Show the arrow again when back at the top
+    window.addEventListener('scroll', function () {
+        if (window.scrollY === 0) {
+            scrollArrow.style.display = 'block';
+        }
+    });
+});

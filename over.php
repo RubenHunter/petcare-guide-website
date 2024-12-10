@@ -14,6 +14,7 @@ include "connect.php";
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
 <body id="top">
     <!-- Top Background Image Wrapper -->
@@ -28,11 +29,16 @@ include "connect.php";
                 <p class="about-p">Over Ons</p>
             </div>
         </div>
+        <div class="scroll-arrow">
+            <a href="#target-section">
+                <span>&#x2193;</span> Click to Scroll
+            </a>
+        </div>
     </div>
 
     <!--Content pagina hier-->
     <div class="about-container">
-        <div class="row-about">
+        <div class="row-about" id="target-section">
             <div class="column-about">
                 <div class="about-mission">
                     <h1 class="about-h1">Onze Missie</h1>
@@ -84,17 +90,7 @@ include "connect.php";
         include "footer.php";
         ?>
     </div>
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <!-- ################################################################################################ -->
-            <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-            <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-            <!-- ################################################################################################ -->
-        </div>
-    </div>
+
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->

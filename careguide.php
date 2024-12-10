@@ -15,6 +15,7 @@ include "connect.php";
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
 <body id="top">
 <?php
@@ -104,13 +105,18 @@ if (isset($_POST["submit_comment"])){
                 <p><!--met php naam pet hier--><?php echo $name; ?></p>
             </div>
         </div>
+        <div class="scroll-arrow">
+            <a href="#target-section">
+                <span>&#x2193;</span> Click to Scroll
+            </a>
+        </div>
     </div>
 
     <!--Content pagina hier-->
     <div class="container" style="width: 75%">
         <!--TODO: breadcrumbs met scroll links to id-->
         <div class="pet-header">
-            <h1><?php echo $name; ?></h1>
+            <h1  id="target-section"><?php echo $name; ?></h1>
             <p><em><?php echo $scientific_name; ?></em></p>
         </div>
         <div class="CareGuideContainer">
@@ -330,16 +336,7 @@ if (isset($_POST["submit_comment"])){
         ?>
     </div>
     <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <!-- ################################################################################################ -->
-            <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-            <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-            <!-- ################################################################################################ -->
-        </div>
-    </div>
+
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->

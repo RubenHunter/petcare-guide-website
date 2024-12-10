@@ -19,6 +19,7 @@ Licence URI: http://www.os-templates.com/template-terms
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
 <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
 <body id="top">
     <!-- ################################################################################################ -->
@@ -45,9 +46,14 @@ Licence URI: http://www.os-templates.com/template-terms
           <footer>
             <ul class="nospace inline pushright">
               <li><a class="btn" href="blog.php" style="font-size:28px;">Go to blog</a></li>
-              <li><a class="btn inverse" href="about.php" style="font-size:28px;">About</a></li>
+              <li><a class="btn inverse" href="over.php" style="font-size:28px;">About</a></li>
             </ul>
           </footer>
+            <div class="scroll-arrow">
+                <a href="#target-section">
+                    <span>&#x2193;</span> Click to Scroll
+                </a>
+            </div>
         </article>
         <!-- ################################################################################################ -->
       </div>
@@ -60,7 +66,7 @@ Licence URI: http://www.os-templates.com/template-terms
     <!--Lijst dieren CHAT GPT CODE HERE PLS-->
 
         <div class="container">
-            <h1 style="text-align:center; font-size:2.5em; margin-bottom:1em; color: black">Our Pet Care Guides</h1>
+            <h1 style="text-align:center; font-size:2.5em; margin-bottom:1em; color: black" id="target-section">Our Pet Care Guides</h1>
 
             <?php
             $sql = "SELECT * FROM pet_category";
@@ -134,17 +140,7 @@ Licence URI: http://www.os-templates.com/template-terms
       include "footer.php";
       ?>
     </div>
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <div class="wrapper row5">
-      <div id="copyright" class="hoc clear">
-        <!-- ################################################################################################ -->
-        <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-        <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-        <!-- ################################################################################################ -->
-      </div>
-    </div>
+
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->

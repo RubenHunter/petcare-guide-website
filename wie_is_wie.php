@@ -14,6 +14,7 @@ include "connect.php";
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
 <body id="top">
     <!-- Top Background Image Wrapper -->
@@ -28,10 +29,15 @@ include "connect.php";
                 <p>Wie Is Wie</p>
             </div>
         </div>
+        <div class="scroll-arrow">
+            <a href="#target-section">
+                <span>&#x2193;</span> Click to Scroll
+            </a>
+        </div>
     </div>
 
     <!--Content pagina hier-->
-    <div class="container">
+    <div class="container" id="target-section">
         <h1 style="text-align: center; font-size: 3em; margin-bottom: 2em; color: black; font-family: var(--font-title);">
             Ons Team
         </h1>
@@ -39,30 +45,30 @@ include "connect.php";
         <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
             <!-- Team Member 1 -->
             <div style="text-align: center; max-width: 250px;">
-                <img src="images/bird1.jpg" alt="Team Member 1" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                <img src="images/Ashley.jpg" alt="Team Member 1" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
                 <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
                     Ashley Vaneynde
                 </h2>
                 <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Projectmanager</p>
-                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favorite animal: xxx</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favoriete dier: Vos</p>
             </div>
             <!-- Team Member 2 -->
             <div style="text-align: center; max-width: 250px;">
-                <img src="images/cat1.jpg" alt="Team Member 2" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                <img src="images/cringepfp.jpg" alt="Team Member 2" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
                 <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
                     Ruben Moons
                 </h2>
-                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Lead dev</p>
-                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favorite animal: xxx</p>
+                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Hoofdontwikkelaar</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favoriete dier: Hond</p>
             </div>
             <!-- Team Member 3 -->
             <div style="text-align: center; max-width: 250px;">
-                <img src="images/dog1.jpg" alt="Team Member 3" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+                <img src="images/matti.png" alt="Team Member 3" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
                 <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
                     Matti Lehtinen
                 </h2>
-                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Lead designer</p>
-                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favorite animal: xxx</p>
+                <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Hoofdontwerper</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favoriete dier: Quokka</p>
             </div>
         </div>
     </div>
@@ -77,14 +83,7 @@ include "connect.php";
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <!-- ################################################################################################ -->
-            <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-            <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-            <!-- ################################################################################################ -->
-        </div>
-    </div>
+
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->

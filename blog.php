@@ -14,6 +14,7 @@ include "connect.php";
     <link href="styles/main.css" rel="stylesheet" type="text/css" media="all">
     <link href="styles/layout.css" rel="stylesheet" type="text/css" media="all">
     <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
 <body id="top">
 <?php
@@ -52,6 +53,11 @@ if (isset($_POST["submit"])) {
         <div class="container text-center">
             <p>Blog</p>
         </div>
+        <div class="scroll-arrow">
+            <a href="#target-section">
+                <span>&#x2193;</span> Click to Scroll to first blog post
+            </a>
+        </div>
     </div>
     <!-- blog -->
     <!-- php code -->
@@ -67,14 +73,14 @@ if (isset($_POST["submit"])) {
     <h2 style="text-align: center">Seems like there are no blog posts yet! Check back in later.</h2>
     ';
     } else {
-        print '<div class="container">';
+        print '<div class="container" id="target-section">';
         while($row = $resultaat->fetch_assoc()){
             $sql2 = "SELECT * FROM blog_entry WHERE blog_entry_id = '" . $row["blog_entry_id"] . "'";
             $resultaat2 = $mysqli->query($sql2);
             $row2 = $resultaat2->fetch_assoc();
             print'
             
-                <div class="blog-entry">
+                <div class="blog-entry" >
                     <!-- blog title -->
                     <h2>'. $row2["blog_entry_title"] .'</h2>
                     <!-- blog author-->
@@ -185,17 +191,7 @@ if (isset($_POST["submit"])) {
         include "footer.php";
         ?>
     </div>
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <!-- ################################################################################################ -->
-    <div class="wrapper row5">
-        <div id="copyright" class="hoc clear">
-            <!-- ################################################################################################ -->
-            <p class="fl_left">Copyright &copy; 2016 - All Rights Reserved - <a href="#">Domain Name</a></p>
-            <p class="fl_right">Template by <a target="_blank" href="http://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-            <!-- ################################################################################################ -->
-        </div>
-    </div>
+
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
     <!-- ################################################################################################ -->
