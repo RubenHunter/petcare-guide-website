@@ -41,7 +41,7 @@ include "connect.php";
             <div style="text-align: center; max-width: 250px;">
                 <img src="images/bird1.jpg" alt="Team Member 1" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
                 <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
-                    CENSORED
+                    Ashley Vaneynde
                 </h2>
                 <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Projectmanager</p>
                 <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favorite animal: xxx</p>
@@ -50,7 +50,7 @@ include "connect.php";
             <div style="text-align: center; max-width: 250px;">
                 <img src="images/cat1.jpg" alt="Team Member 2" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
                 <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
-                    CENSORED
+                    Ruben Moons
                 </h2>
                 <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Lead dev</p>
                 <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favorite animal: xxx</p>
@@ -59,7 +59,7 @@ include "connect.php";
             <div style="text-align: center; max-width: 250px;">
                 <img src="images/dog1.jpg" alt="Team Member 3" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
                 <h2 style="font-size: 2em; font-weight: 600; color: var(--primary1); font-family: var(--font-header);">
-                    CENSORED
+                    Matti Lehtinen
                 </h2>
                 <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Lead designer</p>
                 <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favorite animal: xxx</p>
