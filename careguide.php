@@ -227,7 +227,9 @@ if (isset($_POST["submit_comment"])){
                 $rows = mysqli_fetch_row($result);
                 $amount = $rows[0];
                 if ($amount == 0){
-                    echo '<p>No posts yet. Be the first to post about ' . htmlspecialchars($pet_name) . '!</p>';
+                    echo '<p>No posts yet. Be the first to post about ' . htmlspecialchars($pet_name) . '!</p>
+                            </div></div>';
+
                 }else{
                     print '
                     <div>
