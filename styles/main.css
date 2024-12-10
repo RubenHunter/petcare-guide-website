@@ -591,6 +591,10 @@ textarea {
     line-height: 1.6;
 }
 
+.about-mission {
+    margin-top: auto;
+}
+
 .why-careguides {
     margin-top: auto;
     transform: translateY(100%);
