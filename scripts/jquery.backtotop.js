@@ -28,7 +28,7 @@ document.querySelector('.scroll-arrow a').addEventListener('click', function (ev
         behavior: 'smooth'
     });
 });
-
+/*
 document.addEventListener('DOMContentLoaded', () => {
     const scrollArrow = document.querySelector('.scroll-arrow');
 
@@ -42,5 +42,34 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.scrollY === 0) {
             scrollArrow.style.display = 'block';
         }
+    });
+});
+*/
+document.addEventListener("DOMContentLoaded", function () {
+    const scrollArrow = document.querySelector(".scroll-arrow");
+
+    // Function to toggle arrow visibility based on scroll position
+    const toggleArrowVisibility = () => {
+        if (window.scrollY > 0) {
+            scrollArrow.style.display = "none"; // Hide the arrow
+        } else {
+            scrollArrow.style.display = "block"; // Show the arrow
+        }
+    };
+
+    // Initial visibility check
+    toggleArrowVisibility();
+
+    // Add event listener for scrolling
+    window.addEventListener("scroll", toggleArrowVisibility);
+
+    // Add click event to scroll down and hide the arrow
+    scrollArrow.addEventListener("click", function () {
+        // Scroll down smoothly to the next section
+        const targetSection = document.querySelector("#target-section");
+        targetSection.scrollIntoView({ behavior: "smooth" });
+
+        // Hide the arrow after scrolling
+        scrollArrow.style.display = "none";
     });
 });

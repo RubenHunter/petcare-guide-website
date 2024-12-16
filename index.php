@@ -111,17 +111,18 @@ Licence URI: http://www.os-templates.com/template-terms
                             $row4 = $resultaat4->fetch_assoc();
 
                             print '
-                            <a href="careguide.php?pet_name='.$row4["scientific_name"].'" style="text-decoration: none; color: inherit;">
+                            <a href="careguide.php?pet_name='.$row4["name"].'" style="text-decoration: none; color: inherit;">
                                 <div class="pet-card">
-                                    <img src="images/dog1.jpg" alt="Pet 1">
+                                    <img src="images/CareGuides/'.$row4["pet_img"].'" alt="Pet 1">
                                     <h2>'.$row4["name"].'</h2>
                                     <p>'.$row4["scientific_name"].'</p>
                                 </div>
                             </a>
-                            </div>
+                            
                             ';
                         }
                     }
+                    print '</div>';
                     print '</div>';
 
                 }

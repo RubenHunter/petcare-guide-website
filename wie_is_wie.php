@@ -59,7 +59,7 @@ include "connect.php";
                     Ruben Moons
                 </h2>
                 <p style="font-size: 1.5em; color: darkgray; font-family: var(--font-header);">Hoofdontwikkelaar</p>
-                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favoriete dier: Hond</p>
+                <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favoriete dier: Kinkajoe</p>
             </div>
             <!-- Team Member 3 -->
             <div style="text-align: center; max-width: 250px;">

@@ -23,7 +23,7 @@ if (isset($_GET['pet_name'])) {
     $pet_name = $_GET['pet_name']; // Neem de naam van de url
     //print $pet_name;
     //Neem alle informatie van de pet met dezelfde naam.
-    $sql = "SELECT * FROM pet_care_guides WHERE scientific_name = '".$pet_name."'";
+    $sql = "SELECT * FROM pet_care_guides WHERE name = '".$pet_name."'";
     $resultaat = $mysqli->query($sql);
     $row = $resultaat->fetch_assoc();
     //steek deze info nu in de juiste variables.
@@ -100,7 +100,7 @@ if (isset($_POST["submit_comment"])){
         include "navbar.php";
         ?>
         <!--Verander background url met php later-->
-        <div class="page-title petBanner" style="background: url('images/CareGuides/<?php echo $banner; ?>') no-repeat fixed 0 0;">
+        <div class="page-title petBanner" style="background: url('images/CareGuides/<?php echo $banner; ?>') fixed 0 0; background-size: cover;">
             <div class="container text-center">
                 <p><!--met php naam pet hier--><?php echo $name; ?></p>
             </div>

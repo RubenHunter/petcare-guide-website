@@ -622,11 +622,22 @@ textarea {
     font-family: 'Poppins', sans-serif;
     font-size: 22px;
     color: #ffffff;
+    text-shadow:
+            -1px -1px 0 #000, /* Black outline (top-left) */
+            1px -1px 0 #000,  /* Black outline (top-right) */
+            -1px 1px 0 #000,  /* Black outline (bottom-left) */
+            1px 1px 0 #000;   /* Black outline (bottom-right) */
+    z-index: 10;
 }
 
 .scroll-arrow a {
     text-decoration: none;!important;
-    color: black;
+    color: #ffffff; /* Ensure link text is also white */
+    text-shadow:
+            -1px -1px 0 #000,
+            1px -1px 0 #000,
+            -1px 1px 0 #000,
+            1px 1px 0 #000;
 }
 
 .scroll-arrow span {
@@ -634,6 +645,12 @@ textarea {
     display: block;
     margin-bottom: 5px;
     animation: bounce 2s infinite;
+    color: #ffffff; /* White arrow */
+    text-shadow:
+            -1px -1px 0 #000,
+            1px -1px 0 #000,
+            -1px 1px 0 #000,
+            1px 1px 0 #000;
 }
 
 @keyframes bounce {
@@ -646,5 +663,8 @@ textarea {
     60% {
         transform: translateY(-5px);
     }
+}
+.scroll-arrow {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
