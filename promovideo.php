@@ -39,10 +39,14 @@ include "connect.php";
     <!--Content pagina hier-->
     <div class="container" id="target-section">
         <div class="video-wrapper">
-            <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block; border-radius: 10px">
-                <source src="promovideo/Promovideo.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            <iframe
+                    src="https://www.youtube.com/embed/-9lNRHe0VDw"
+                    style="width: 100%; height: auto; max-width: 1200px; aspect-ratio: 16/9; margin: 0 auto; display: block;"
+                    title="Webinar: The Overpopulation of Animal Shelters"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
         </div>
     </div>
 
