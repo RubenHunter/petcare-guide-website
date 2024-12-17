@@ -668,3 +668,50 @@ textarea {
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
+/*wie is wie*/
+.rowWie-container {
+    display: grid;
+    grid-template: 100px 1fr;
+
+    gap: 3rem; /* Space between grid items */
+    margin-top: 2rem;
+    margin: 50px;
+}
+
+/* Grid items */
+
+/* Container for all items */
+/* Parent container */
+.rowWiecontainer {
+    display: flex;
+    flex-direction: column; /* Stack rows vertically */
+    gap: 2rem; /* Space between rows */
+    margin-top: 4rem;
+    align-items: center;
+}
+
+/* Each row containing image and text */
+.rowWie {
+    display: flex;
+    align-items: center; /* Vertically align items */
+    gap: 1.5rem; /* Space between image and text */
+}
+
+/* Image styling */
+.rowWie img {
+    height: 300px;
+    width: 450px;
+    object-fit: cover; /* Maintain aspect ratio and crop */
+    flex-shrink: 0; /* Prevent images from shrinking */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Text styling */
+.rowWie p {
+    font-size: 1.8rem;
+    color: #333;
+
+    line-height: 1.5;
+    margin: 120px 100px 120px 100px;
+    padding: 40px;
+}

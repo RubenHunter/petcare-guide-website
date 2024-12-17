@@ -39,7 +39,7 @@ include "connect.php";
     <!--Content pagina hier-->
     <div class="container" id="target-section">
         <h1 style="text-align: center; font-size: 3em; margin-bottom: 2em; color: black; font-family: var(--font-title);">
-            Ons Team
+            Team CareGivers
         </h1>
 
         <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
@@ -71,6 +71,23 @@ include "connect.php";
                 <p style="font-size: 1.5em; color: gray; font-family: var(--font-header);">Favoriete dier: Quokka</p>
             </div>
         </div>
+
+
+        <div class="rowWiecontainer">
+            <div class="rowWie">
+                <img src="images/vos.jpg" alt="vos">
+                <p>Hallo ik ben <b>Ashley</b> ik ben de SPOC dat betekent dat ik verantwoordelijk ben voor het team te managen. Om te zorgen zodat iedereen weet wat te doen en dat ze werk hebben. En dat dit werk ook op tijd wordt ingeleverd. Mijn favoriete dier is een vos, want ik hou van het bos en ze zijn schattig. Ik kom van Antwerpen en ben hier heel mijn leven gebleven. Ik studeer nu aan Karel De Grote Hogeschool en ik wil later software engineer worden</p>
+            </div>
+            <div class="rowWie">
+                <p>Hallo ik ben <b>Ruben</b> ik ben de hoofdontwerper dat betekent dat ik verantwoordelijk ben voor het technische gedeelte van de website en als er problemen zijn kan je bij mij terecht. Ik kom van Perk en ben daar ook opgegroeid. Ik ging voor school naar Mechelen, maar zit nu aan Karel De Grote Hogeschool te Antwerpen.</p>
+                <img src="images/Kinkajoe.jpg" alt="Kinkajoe">
+            </div>
+            <div class="rowWie">
+                <img src="images/Quokka1.jpg" alt="Quokka">
+                <p>Hallo ik ben <b>Matti</b> en ik ben de hoofdontwerper van de website. Dat betekent dat ik alle pagina's heb ontworpen namens design. Als er ideeën opkomen voor veranderingen kom je bij mij terecht. Ik kom van Mortsel en ga ook naar school aan Karel De Grote in Antwerpen.</p>
+            </div>
+        </div>
+
     </div>
 
 
