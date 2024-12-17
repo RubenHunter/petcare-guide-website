@@ -38,31 +38,49 @@ include "connect.php";
 
     <!--Content pagina hier-->
     <div class="container">
-        <div class="video-wrapper" id="target-section">
-            <video controls autoplay muted style="width: 100%; height: auto; max-width: 1200px; margin: 0 auto; display: block;">
-                <source src="promovideo/placeholder.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+        <div class="int-preface-section">
+        <h3>Een interview met een dierenarts assistente</h3>
+        <div style="display:flex;">
+            <div>
+        <p>
+        Nadia Lomelino is een dierenarts assistente die werkt in de dierenpraktijk 'Animoretus'. Ze is reeds afgestudeerd en werkt er sinds 5 maanden geleden als haar eerste baan. We hebben met haar een interview gevoerd waar we een blik krijgen naar alle moeilijkheden die zich vandaag de dag nog bevinden in de dierenverzorgingssector. Ze blijft er echter bij om er te blijven werken uit de liefde voor het vak en de dieren die ze helpt.
+        </p>
+        
+        <h4>Uit dit interview hebben we enkele belangrijke lessen geleerd:</h4>
+        <p><i>Financiële en structurele problemen in de sector</i><br/>Nadia benoemt de structurele onderbetaling van dierenartsen en assistenten. Het statuut van dierenartsen (schijnzelfstandigheid) maakt het financieel zwaar, ondanks de grote verantwoordelijkheid en expertise die nodig zijn voor het werk.
+        </p>
+        <p>
+        <i>Dierenbezit is geen luxe, maar een verantwoordelijkheid</i><br/>
+
+    Nadia maakt het duidelijk dat dierenzorg vaak wordt gezien als een "luxeproduct", terwijl dieren een grote rol kunnen spelen in het welzijn van mensen. Tegelijk benadrukt ze dat dieren houden een verantwoordelijkheid is en geen impulsbeslissing mag zijn.
+        </p>
+        <p>
+        <i>Medische en praktische zorg voor dieren</i><br/>
+
+Les: Nadia benoemt de noodzaak om huisdieren goed te verzorgen, bijvoorbeeld met regelmatige ontworming, vlooienbehandelingen, sterilisatie en vaccinatie. Ze waarschuwt ook dat verwaarlozing hiervan kan leiden tot ernstige gezondheidsproblemen.
         </div>
-        <div class="transcription-section">
-            <h3 style="text-align: center; margin-top: 30px; margin-bottom: 20px;">Video Transcription</h3>
+        <img src="interview/nadia.png" style="width: 38rem; height: 50rem; padding: 2rem">
+</div>
+    <h2>"Je bent met levende wezens bezig. Als je dat niet met liefde kunt verzorgen, doe dat dan ook gewoon niet."</h2>
+</div>
+        <hr/>
+        <div class="int-audio-section">
+        <h3 style="flex: 1;">Beluister het interview:</h3>
+        <audio controls style="width: 90%; flex:3; align-self:center;">
+            <source src="interview/interview_cropped.ogg" type="audio/ogg">
+            <source src="interview/interview_cropped.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio> 
+        </div>
+        <hr/>
+        <div class="transcription-section" >
+            <h3 style="text-align: center; margin-top: 30px; margin-bottom: 20px;">Interview Transcription</h3>
             <div class="transcription-content">
-                <!--per <p> tag 1 persoon spreekt, <strong> tag voor de timestamp en <i> tag voor de naam van de spreker-->
-                <p>
-                    <strong>00:00–00:10: <i>Ruben:</i></strong> Welcome to our video about shelters. In this video, we will explore the importance of shelters for animals and how they provide safety and care.
-                </p>
-                <p>
-                    <strong>00:11–00:30: <i>Interviewie:</i></strong> Shelters play a crucial role in helping stray animals. They offer a safe space, medical attention, and sometimes even training to help animals find new homes.
-                </p>
-                <p>
-                    <strong>00:31–00:50: <i>Ashley:</i></strong> Here at [Shelter Name], we focus on rescuing, rehabilitating, and rehoming animals in need. You'll meet some of the amazing pets waiting for their forever homes.
-                </p>
-                <p>
-                    <strong>00:51–End: <i>Interviewie:</i></strong> Thank you for watching and learning about the role of shelters. Consider adopting or volunteering at your local shelter to make a difference!
-                </p>
+                <p><b>Lees een transcript van het interview met Nadia:</b></p>
+                <?php include "interview_transcript.php"; ?>
             </div>
-        </div>
     </div>
+</div>
 
     <div class="wrapper row4">
         <?php
