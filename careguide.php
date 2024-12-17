@@ -1,6 +1,8 @@
 <?php
 //banner_img, pet_img, category, name, scientific_name, size, lifespan, activity_level, origin, care_level, temperature&humidity_range, description, diet, how_to_care
 include "connect.php";
+date_default_timezone_set('UTC');
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -61,9 +63,9 @@ if (isset($_POST["submit_forum"])){
     print $content;
     print $pet_name;
     */
-    $mysqli->query("SET time_zone = '+02:00';");
+    $comment_date = date('Y-m-d H:i:s'); // Manually generate the timestamp
 
-    $sql = "INSERT INTO forum_post (forum_post_title, forum_post_pet, forum_post_poster, forum_post_content, post_date) VALUES ('".$title."', '".$pet_name."', '".$poster."', '".$content."', NOW())";
+    $sql = "INSERT INTO forum_post (forum_post_title, forum_post_pet, forum_post_poster, forum_post_content, post_date) VALUES ('".$title."', '".$pet_name."', '".$poster."', '".$content."',  '".$comment_date."')";
     if ($mysqli->query($sql)) {
     } else {
         echo "Error: " . mysqli_error($mysqli);
@@ -80,8 +82,8 @@ if (isset($_POST["submit_comment"])){
     $comment = $_POST["comment_post"];
     $forum_post_id = $_POST["forum_id"];
 
-    $mysqli->query("SET time_zone = '+02:00';");
-    $sql = "INSERT INTO forum_comments (forum_post_id, commenter_name, comment_content, comment_date) VALUES ('".$forum_post_id."', '".$comment_poster."', '".$comment."', NOW())";
+    $comment_date = date('Y-m-d H:i:s'); // Manually generate the timestamp
+    $sql = "INSERT INTO forum_comments (forum_post_id, commenter_name, comment_content, comment_date) VALUES ('".$forum_post_id."', '".$comment_poster."', '".$comment."',  '".$comment_date."')";
     if ($mysqli->query($sql)) {
     } else {
         echo "Error: " . mysqli_error($mysqli);
@@ -240,7 +242,7 @@ if (isset($_POST["submit_comment"])){
                         $row2 = $resultaat2->fetch_assoc();
                         print '
                         <div class="forum-post">
-                            <p><span title="Subject/title">📋</span><strong>'.$row2["forum_post_title"].'</strong></p>
+                            <p><span title="Subject/title">📋</span><strong id="poster">'.$row2["forum_post_title"].'</strong></p>
                             <p><span title="Poster">✏️</span><i>'.$row2["forum_post_poster"].'</i></p>
                             <p><span title="Pet">🐾</span><strong>'.$row2["forum_post_pet"].'</strong></p><hr>
                             <p>'.$row2["forum_post_content"].'</p>
@@ -329,7 +331,7 @@ if (isset($_POST["submit_comment"])){
                 }
                 ?>
 
-
+            </div>
     </div>
 
     <div class="wrapper row4">
