@@ -1,5 +1,6 @@
 <?php
 include "connect.php";
+date_default_timezone_set('UTC');
 ?>
 <!DOCTYPE html>
 <html>
@@ -23,10 +24,9 @@ if (isset($_POST["submit"])) {
     $comment = $_POST["comment"];
     $blogid = $_POST["blogid"];
 
-    // Set MySQL time zone to CET (Central European Time)
-    $mysqli->query("SET time_zone = '+02:00';");
+    $comment_date = date('Y-m-d H:i:s'); // Manually generate the timestamp
 
-    $sql = "INSERT INTO blog_comments (blog_entry_id, commenter_name, comment_content, comment_date) VALUES ('". $blogid ."', '". $name ."','". $comment ."', NOW())";
+    $sql = "INSERT INTO blog_comments (blog_entry_id, commenter_name, comment_content, comment_date) VALUES ('". $blogid ."', '". $name ."','". $comment ."',  '".$comment_date."')";
     if ($mysqli->query($sql)) {
     } else {
         echo "Error: " . mysqli_error($mysqli);
